@@ -1,0 +1,28 @@
+/*
+ * Фирменная деталь сайта — моноширинные метки: версии стека и названия репозиториев,
+ * как в терминале и git. Шрифт системный, без загрузки из сети.
+ */
+:root {
+  --font-mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* метка версии/технологии: тихая поверхность и тонкая рамка, без акцентного цвета */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-radius: 6px;
+  background: rgb(var(--v-theme-surface-light));
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+}

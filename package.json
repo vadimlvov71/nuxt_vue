@@ -7,7 +7,10 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
     "@nuxt/image": "^2.2.1",
@@ -19,6 +22,14 @@
     "vuetify-nuxt-module": "^1.0.0-rc.6"
   },
   "devDependencies": {
-    "vite": "^8.3.7"
+    "@nuxt/eslint": "^1.17.0",
+    "eslint": "^10.15.0",
+    "playwright": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.7",
+    "vue-tsc": "^3.3.14"
+  },
+  "engines": {
+    "node": ">=24.15"
   }
 }

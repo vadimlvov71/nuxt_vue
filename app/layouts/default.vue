@@ -1,13 +1,13 @@
+<!-- v-app — корень Vuetify: фон страницы и цвета всех компонентов берутся из темы -->
 <template>
-  <!-- v-app — корень Vuetify: фон страницы и цвета всех компонентов берутся из темы -->
   <v-app :theme="theme">
-    <Header />
+    <AppHeader />
     <v-main>
       <v-container class="page py-8">
         <slot />
       </v-container>
     </v-main>
-    <Footer />
+    <AppFooter />
   </v-app>
 </template>
 

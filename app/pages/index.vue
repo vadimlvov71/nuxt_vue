@@ -3,100 +3,225 @@ const { t } = useI18n()
 
 const { data: sections } = await useFetch<ProjectSections>('/api/projects', { default: () => ({}) })
 
-// подпись под фото появляется плавно после загрузки страницы в браузере
-const show = ref(false)
-onMounted(() => {
-  show.value = true
-})
+// Названия разделов — имена технологий, одинаковые на всех языках
+const groupTitles: Record<string, string> = {
+  php: 'PHP',
+  symfony: 'Symfony',
+  laravel: 'Laravel',
+  nuxt: 'Nuxt',
+  ddd: 'DDD',
+}
+
+// Раздел, в котором больше MAX_VISIBLE репозиториев, открывается с первыми COLLAPSED,
+// остальные — по кнопке «Показать ещё»
+const MAX_VISIBLE = 3
+const COLLAPSED = 2
+const hasMore = (items: Project[]) => items.length > MAX_VISIBLE
+const shown = (items: Project[]) => hasMore(items) ? items.slice(0, COLLAPSED) : items
+const hidden = (items: Project[]) => hasMore(items) ? items.slice(COLLAPSED) : []
+
+// первый раздел открыт сразу — видно, что внутри
+const openGroup = ref<string | undefined>(Object.keys(sections.value)[0])
+
+// разделы, где нажали «Показать ещё»
+const expanded = ref<Record<string, boolean>>({})
+const toggleMore = (name: string) => {
+  expanded.value[name] = !expanded.value[name]
+}
+
+const skills = ['php', 'mysql', 'js'] as const
 </script>
 
+<!-- один корневой элемент: Nuxt требует его у страниц для переходов -->
 <template>
-  <section class="mb-8">
-    <h1 class="text-h4 text-primary mb-2">{{ t('home.welcome') }}</h1>
-    <p class="text-body-1">{{ t('home.description') }}</p>
-  </section>
-
-  <v-row align="center" class="mb-8">
-    <v-col cols="12" sm="auto" class="text-center">
+  <div>
+    <section class="intro">
       <NuxtImg
         src="/images/new_my_foto.png"
         loading="lazy"
-        placeholder="blur"
-        width="220"
+        placeholder
+        width="200"
         class="photo"
         :alt="t('home.photo_alt')"
       />
-      <Transition name="fade-slow" appear>
-        <div v-if="show" class="text-caption text-success mt-1">{{ t('home.lazy_load') }}</div>
-      </Transition>
-    </v-col>
 
-    <v-col cols="12" sm>
-      <h2 class="text-h5 mb-3">{{ t('home.name') }}</h2>
-      <div class="d-flex flex-wrap ga-2">
-        <v-chip prepend-icon="mdi-language-php" color="primary" variant="tonal">{{ t('home.skills.php') }}</v-chip>
-        <v-chip prepend-icon="mdi-database" color="primary" variant="tonal">{{ t('home.skills.mysql') }}</v-chip>
-        <v-chip prepend-icon="mdi-vuejs" color="primary" variant="tonal">{{ t('home.skills.js') }}</v-chip>
-      </div>
-    </v-col>
-  </v-row>
-
-  <h2 class="text-h6 mb-3">{{ t('home.repositories') }}</h2>
-  <!-- готовый аккордеон Vuetify: клавиатура, aria-expanded и анимация из коробки -->
-  <v-expansion-panels variant="accordion">
-    <v-expansion-panel v-for="(items, name) in sections" :key="name">
-      <v-expansion-panel-title>
-        <span class="font-weight-bold text-uppercase">{{ name }}</span>
-        <span class="text-medium-emphasis text-caption ml-2">({{ items.length }})</span>
-      </v-expansion-panel-title>
-
-      <v-expansion-panel-text>
-        <v-list density="comfortable" bg-color="transparent">
-          <v-list-item
-            v-for="project in items"
-            :key="project.git"
-            :title="project.name"
-            :subtitle="project.description"
-            prepend-icon="mdi-folder-outline"
+      <div>
+        <h1 class="text-h4 font-weight-medium mb-1">
+          {{ t('home.name') }}
+        </h1>
+        <p class="text-h6 font-weight-regular text-medium-emphasis mb-3">
+          {{ t('home.role') }}
+        </p>
+        <p class="text-body-1 text-medium-emphasis mb-4">
+          {{ t('home.description') }}
+        </p>
+        <ul class="tags">
+          <li
+            v-for="skill in skills"
+            :key="skill"
+            class="tag"
           >
-            <template #append>
-              <v-btn
-                :href="project.git"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="tonal"
-                color="primary"
-                size="small"
-                prepend-icon="mdi-github"
+            {{ t(`home.skills.${skill}`) }}
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-h6 font-weight-medium mb-4">
+        {{ t('home.repositories') }}
+      </h2>
+
+      <!-- аккордеон Vuetify: клавиатура, aria-expanded и плавное открытие из коробки -->
+      <v-expansion-panels
+        v-model="openGroup"
+        class="repo-panels"
+        variant="accordion"
+        flat
+        static
+      >
+        <v-expansion-panel
+          v-for="(items, name) in sections"
+          :key="name"
+          :value="name"
+        >
+          <v-expansion-panel-title>
+            <span class="group-name">{{ groupTitles[name] ?? name }}</span>
+            <span class="count mono">{{ items.length }}</span>
+          </v-expansion-panel-title>
+
+          <v-expansion-panel-text>
+            <ul class="repo-list">
+              <li
+                v-for="project in shown(items)"
+                :key="project.git"
               >
-                {{ t('button.open') }}
+                <RepoLink :project="project" />
+              </li>
+            </ul>
+
+            <template v-if="hasMore(items)">
+              <v-expand-transition>
+                <ul
+                  v-show="expanded[name]"
+                  :id="`more-${name}`"
+                  class="repo-list pt-1"
+                >
+                  <li
+                    v-for="project in hidden(items)"
+                    :key="project.git"
+                  >
+                    <RepoLink :project="project" />
+                  </li>
+                </ul>
+              </v-expand-transition>
+
+              <v-btn
+                :aria-expanded="expanded[name] ? 'true' : 'false'"
+                :aria-controls="`more-${name}`"
+                :append-icon="expanded[name] ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+                variant="text"
+                size="small"
+                class="more text-none mt-1"
+                @click="toggleMore(name)"
+              >
+                {{ expanded[name] ? t('home.show_less') : t('home.show_more', { n: hidden(items).length }) }}
               </v-btn>
             </template>
-          </v-list-item>
-        </v-list>
-      </v-expansion-panel-text>
-    </v-expansion-panel>
-  </v-expansion-panels>
+          </v-expansion-panel-text>
+        </v-expansion-panel>
+      </v-expansion-panels>
+    </section>
+  </div>
 </template>
 
 <style scoped>
+.intro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
 .photo {
+  display: block;
   max-width: 100%;
   height: auto;
   border-radius: 12px;
 }
 
-.fade-slow-enter-active {
-  transition: opacity 2s ease;
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  list-style: none;
+  padding: 0;
 }
 
-.fade-slow-enter-from {
-  opacity: 0;
+/* аккордеон в стиле страницы: без фона и теней, разделы делят тонкие линии */
+.repo-panels {
+  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fade-slow-enter-active {
-    transition: none;
+.repo-panels :deep(.v-expansion-panel) {
+  background: transparent;
+  border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-radius: 0;
+}
+
+/* у Vuetify между панелями своя линия — она дублирует нашу */
+.repo-panels :deep(.v-expansion-panel::after) {
+  display: none;
+}
+
+.repo-panels :deep(.v-expansion-panel-title) {
+  min-height: 48px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.repo-panels :deep(.v-expansion-panel-title--active) {
+  min-height: 48px;
+}
+
+.repo-panels :deep(.v-expansion-panel-text__wrapper) {
+  padding: 0 0 12px;
+}
+
+.group-name {
+  font-weight: 500;
+}
+
+.count {
+  margin-left: 8px;
+  font-size: 12px;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  list-style: none;
+  padding: 0;
+}
+
+.more {
+  margin-left: 4px;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+@media (max-width: 600px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .photo {
+    width: 160px;
   }
 }
 </style>

@@ -61,7 +61,17 @@ git branch --unset-upstream
 
 ## Перед push и PR
 
-1. `npm run build` проходит без ошибок (предупреждения — посмотреть, новые не добавлять).
+1. `npm run build` проходит без ошибок (предупреждения — посмотреть, новые не добавлять). Известные чужие: 6 × `css-syntax-error` из CSS Vuetify 4 (`@layer ...}` без `;`), на работу не влияют.
+
+   **Если у пользователя запущен `npm run dev` — не запускать `nuxt build` в той же папке.** Сборка и dev-сервер делят кэши в `node_modules/.cache`; если сборка совпадёт с перезапуском dev-сервера (изменён `nuxt.config.ts`, удалён подключённый файл), dev-сервер ломается целиком: 500 на всех страницах и `/api/*`, `Unexpected token 'default'`. Проверить, запущен ли: `pgrep -af "nuxt dev"`. Сборку и проверку делать на копии:
+   ```bash
+   S=<scratchpad>/site-copy && rm -rf "$S" && mkdir -p "$S"
+   rsync -a --exclude node_modules --exclude .nuxt --exclude .output --exclude .git ./ "$S"/
+   ln -s "$PWD/node_modules" "$S/node_modules"
+   (cd "$S" && npx nuxt build)                      # или: npx nuxt dev --port 3098
+   rm -rf "$S"                                      # убрать копию после проверки
+   ```
+   Для проверки работающих страниц достаточно dev-сервера пользователя (`curl localhost:3000/...`), он подхватывает изменения сам. Если он всё же сломался — сказать пользователю перезапустить (`Ctrl+C` → `npm run dev`, при повторе `rm -rf .nuxt node_modules/.cache`), процесс пользователя не убивать.
 2. Если менялись тексты: ключи есть во всех языках (`i18n/locales/en/*` и `uk/*`).
 3. `git fetch origin && git merge origin/main` — конфликт разрешается локально, а не на GitHub.
 4. Заголовок PR — в формате коммита; описание: что сделано, как проверить (какие страницы открыть, на каком языке).
