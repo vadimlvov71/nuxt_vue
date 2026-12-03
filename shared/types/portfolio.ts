@@ -5,9 +5,10 @@ export interface Job {
   id: number
   name: string
   description: string
-  /** Начало и конец в формате «Month YYYY»; to = 'Present' для текущего места. */
+  /** Начало и конец в формате 'YYYY-MM'; to = null для текущего места.
+   *  Названия месяцев выводит страница на языке посетителя. */
   from: string
-  to: string
+  to: string | null
 }
 
 export interface Project {
