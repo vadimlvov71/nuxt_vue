@@ -2,6 +2,13 @@
 export const SITE_DESIGNS = ['quiet', 'editorial', 'bold'] as const
 export type SiteDesign = typeof SITE_DESIGNS[number]
 
+/** Шрифт заголовков каждого дизайна — для образца «Aa» в переключателе (сами дизайны — в designs.css). */
+export const SITE_DESIGN_FONTS: Record<SiteDesign, string> = {
+  quiet: 'inherit',
+  editorial: '\'Literata\', Georgia, serif',
+  bold: '\'Unbounded\', system-ui, sans-serif',
+}
+
 const isSiteDesign = (value: unknown): value is SiteDesign =>
   SITE_DESIGNS.includes(value as SiteDesign)
 

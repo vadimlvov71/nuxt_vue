@@ -45,6 +45,9 @@ const skills = ['php', 'mysql', 'js'] as const
 <!-- один корневой элемент: Nuxt требует его у страниц для переходов -->
 <template>
   <div>
+    <!-- дизайн сайта: над фото, отдельной строкой; действует на всех страницах -->
+    <DesignSwitcher class="mb-6 enter-fade" />
+
     <section class="intro">
       <!-- Фото появляется с задержкой. Под ним мигает надпись «lazy load»: видна, пока фото
            не появилось или ещё грузится (прозрачная, ещё не загруженная картинка её не закрывает) -->
@@ -204,6 +207,12 @@ const skills = ['php', 'mysql', 'js'] as const
   animation: enter-from-right 800ms var(--enter-ease) 200ms both;
 }
 
+/* переключатель дизайна — просто проявляется, без сдвига */
+.enter-fade {
+  /* стоит вне .intro, где объявлена --enter-ease, поэтому кривая — та же, но явно */
+  animation: photo-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes enter-from-top {
   from {
     opacity: 0;
@@ -265,6 +274,7 @@ const skills = ['php', 'mysql', 'js'] as const
 
 /* кто отключил анимации в системе — видит всё сразу, без движения и мигания */
 @media (prefers-reduced-motion: reduce) {
+  .enter-fade,
   .enter-from-top,
   .enter-from-right,
   .photo,

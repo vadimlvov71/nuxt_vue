@@ -5,14 +5,6 @@ const { t, locale, locales } = useI18n()
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { isDark, toggle } = useSiteTheme()
-const { design } = useSiteDesign()
-
-// образец «Aa» в меню набран шрифтом самого дизайна — разницу видно до выбора
-const designFonts: Record<SiteDesign, string> = {
-  quiet: 'inherit',
-  editorial: '\'Literata\', Georgia, serif',
-  bold: '\'Unbounded\', system-ui, sans-serif',
-}
 
 const links = [
   { to: '/', label: 'nav.home', icon: 'mdi-home-outline' },
@@ -66,53 +58,6 @@ const links = [
             {{ loc.code }}
           </v-btn>
         </nav>
-
-        <!-- дизайн сайта: меню из трёх пунктов; светлая/тёмная тема — отдельная кнопка рядом -->
-        <v-menu location="bottom end">
-          <template #activator="{ props: menu }">
-            <v-btn
-              v-bind="menu"
-              icon="mdi-palette-outline"
-              :aria-label="`${t('nav.design')}: ${t(`design.${design}`)}`"
-              :title="`${t('nav.design')}: ${t(`design.${design}`)}`"
-              variant="text"
-              size="small"
-              class="muted"
-            />
-          </template>
-
-          <v-list
-            :aria-label="t('nav.design')"
-            density="compact"
-            class="design-list"
-          >
-            <v-list-item
-              v-for="name in SITE_DESIGNS"
-              :key="name"
-              :active="design === name"
-              :aria-current="design === name ? 'true' : undefined"
-              color="primary"
-              @click="design = name"
-            >
-              <template #prepend>
-                <span
-                  class="design-sample"
-                  :style="{ fontFamily: designFonts[name] }"
-                  aria-hidden="true"
-                >Aa</span>
-              </template>
-              <v-list-item-title>{{ t(`design.${name}`) }}</v-list-item-title>
-              <template #append>
-                <v-icon
-                  v-if="design === name"
-                  icon="mdi-check"
-                  size="18"
-                  aria-hidden="true"
-                />
-              </template>
-            </v-list-item>
-          </v-list>
-        </v-menu>
 
         <v-btn
           :icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'"
@@ -180,19 +125,6 @@ const links = [
 .lang-link.lang-current {
   background: rgb(var(--v-theme-surface-light));
   color: rgb(var(--v-theme-on-surface));
-}
-
-/* меню дизайнов: образец «Aa» — фиксированной ширины, чтобы названия стояли ровно */
-.design-list {
-  min-width: 200px;
-}
-
-.design-sample {
-  display: inline-block;
-  width: 44px;
-  font-size: 18px;
-  line-height: 1;
-  font-weight: 600;
 }
 
 /* у ссылки на текущий язык Vuetify тоже ставит v-btn--active — его подложка здесь не нужна */
