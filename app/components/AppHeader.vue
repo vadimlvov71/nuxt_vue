@@ -86,6 +86,17 @@ const links = [
   padding: 8px 16px;
 }
 
+/* на телефоне: без иконок ссылки помещаются в одну строку, язык и тема — во второй справа */
+@media (max-width: 600px) {
+  .nav-link :deep(.v-btn__prepend) {
+    display: none;
+  }
+}
+
+.header > div {
+  margin-left: auto;
+}
+
 .nav-link,
 .muted {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));

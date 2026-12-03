@@ -25,14 +25,14 @@ const skills = ['php', 'mysql', 'js'] as const
       <NuxtImg
         src="/images/new_my_foto.png"
         loading="lazy"
-        placeholder="blur"
+        placeholder
         width="200"
         class="photo"
         :alt="t('home.photo_alt')"
       />
 
       <div>
-        <h1 class="text-h4 mb-1">
+        <h1 class="text-h4 font-weight-medium mb-1">
           {{ t('home.name') }}
         </h1>
         <p class="text-h6 font-weight-regular text-medium-emphasis mb-3">
@@ -54,7 +54,7 @@ const skills = ['php', 'mysql', 'js'] as const
     </section>
 
     <section class="mt-12">
-      <h2 class="text-h6 mb-4">
+      <h2 class="text-h6 font-weight-medium mb-4">
         {{ t('home.repositories') }}
       </h2>
 
@@ -115,6 +115,7 @@ const skills = ['php', 'mysql', 'js'] as const
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 0;
   list-style: none;
   padding: 0;
 }
@@ -132,6 +133,7 @@ const skills = ['php', 'mysql', 'js'] as const
   display: flex;
   align-items: baseline;
   gap: 8px;
+  margin: 0;
   padding-top: 8px;
   font-size: 14px;
   line-height: 20px;
@@ -148,13 +150,14 @@ const skills = ['php', 'mysql', 'js'] as const
   display: flex;
   flex-direction: column;
   gap: 4px;
+  margin: 0;
   list-style: none;
   padding: 0;
 }
 
 .repo {
   display: grid;
-  grid-template-columns: minmax(0, 280px) 1fr 16px;
+  grid-template-columns: minmax(0, 320px) 1fr 16px;
   gap: 16px;
   align-items: center;
   min-height: 40px;
