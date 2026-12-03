@@ -20,8 +20,18 @@ const hasMore = (items: Project[]) => items.length > MAX_VISIBLE
 const shown = (items: Project[]) => hasMore(items) ? items.slice(0, COLLAPSED) : items
 const hidden = (items: Project[]) => hasMore(items) ? items.slice(COLLAPSED) : []
 
-// первый раздел открыт сразу — видно, что внутри
-const openGroup = ref<string | undefined>(Object.keys(sections.value)[0])
+// при загрузке все разделы закрыты
+const openGroup = ref<string | undefined>()
+
+// У каждого раздела своя иконка ссылки на GitHub (решили оставить все варианты).
+// Раздел, которого здесь нет, получит иконку по умолчанию из RepoLink (mdi-github).
+const linkIconVariants: Record<string, string> = {
+  php: 'mdi-github',
+  symfony: 'mdi-git',
+  laravel: 'text:git',
+  nuxt: 'mdi-source-branch',
+  ddd: 'mdi-source-repository',
+}
 
 // разделы, где нажали «Показать ещё»
 const expanded = ref<Record<string, boolean>>({})
@@ -96,7 +106,10 @@ const skills = ['php', 'mysql', 'js'] as const
                 v-for="project in shown(items)"
                 :key="project.git"
               >
-                <RepoLink :project="project" />
+                <RepoLink
+                  :project="project"
+                  :link-icon="linkIconVariants[name]"
+                />
               </li>
             </ul>
 
@@ -111,7 +124,10 @@ const skills = ['php', 'mysql', 'js'] as const
                     v-for="project in hidden(items)"
                     :key="project.git"
                   >
-                    <RepoLink :project="project" />
+                    <RepoLink
+                      :project="project"
+                      :link-icon="linkIconVariants[name]"
+                    />
                   </li>
                 </ul>
               </v-expand-transition>
@@ -192,6 +208,7 @@ const skills = ['php', 'mysql', 'js'] as const
 
 .group-name {
   font-weight: 500;
+  color: rgb(var(--v-theme-primary));
 }
 
 .count {
