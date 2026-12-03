@@ -1,15 +1,14 @@
 {
   "home": {
-    "welcome": "Welcome to my personal website",
-    "description": "PHP and Laravel backend developer. Here you can find my work experience, technologies and projects.",
     "name": "Vadim Podolian",
+    "role": "PHP and Laravel backend developer",
+    "description": "Work experience, the technologies I use and open source projects on GitHub.",
     "photo_alt": "Photo of Vadim Podolian",
     "skills": {
-      "php": "PHP from 4.4 to 8.3",
-      "mysql": "MySQL from 5.7 to 8.3",
+      "php": "PHP 4.4–8.3",
+      "mysql": "MySQL 5.7–8.3",
       "js": "React, Vue 2/3, Nuxt 4"
     },
-    "lazy_load": "The image above is lazy loaded",
     "repositories": "Git repositories"
   }
 }

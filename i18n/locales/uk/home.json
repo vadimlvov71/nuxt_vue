@@ -1,15 +1,14 @@
 {
   "home": {
-    "welcome": "Вітаю на моєму персональному сайті",
-    "description": "Backend-розробник на PHP і Laravel. Тут мій досвід роботи, технології та проєкти.",
     "name": "Вадим Подолян",
+    "role": "Backend-розробник на PHP і Laravel",
+    "description": "Досвід роботи, технології, з якими працюю, і відкриті проєкти на GitHub.",
     "photo_alt": "Фото Вадима Подоляна",
     "skills": {
-      "php": "PHP від 4.4 до 8.3",
-      "mysql": "MySQL від 5.7 до 8.3",
+      "php": "PHP 4.4–8.3",
+      "mysql": "MySQL 5.7–8.3",
       "js": "React, Vue 2/3, Nuxt 4"
     },
-    "lazy_load": "Фото вище завантажене за допомогою lazy loading",
     "repositories": "Git-репозиторії"
   }
 }

@@ -13,6 +13,9 @@ export default defineNuxtConfig({
     },
   },
 
+  // общие стили: моноширинный шрифт для меток версий и названий репозиториев
+  css: ['~/assets/css/main.css'],
+
   ignore: ['**/*.test.*', 'docs/**'],
 
   devServer: {
@@ -73,24 +76,43 @@ export default defineNuxtConfig({
       theme: {
         defaultTheme: 'light',
         themes: {
+          // Нейтральные цвета — серая шкала (graphite), акцент — один синий и только на важном.
+          // primary в светлой теме чуть темнее #007acc: белый текст на нём и он сам как текст
+          // на светлом фоне дают контраст 4.5:1 (у #007acc на #fafafa меньше).
           light: {
             dark: false,
             colors: {
-              primary: '#007acc',
-              secondary: '#0f4c75',
-              background: '#f5f7fa',
-              surface: '#ffffff',
-              success: '#16a34a',
+              'primary': '#006cb8',
+              'secondary': '#0f4c75',
+              'background': '#fafafa',
+              'surface': '#ffffff',
+              'surface-light': '#f4f4f5',
+              'on-background': '#171717',
+              'on-surface': '#171717',
+              'success': '#16a34a',
+            },
+            variables: {
+              'border-color': '#171717',
+              'border-opacity': 0.08,
+              'medium-emphasis-opacity': 0.7,
             },
           },
           dark: {
             dark: true,
             colors: {
-              primary: '#4fb3ff',
-              secondary: '#9ccfff',
-              background: '#0f172a',
-              surface: '#1e293b',
-              success: '#22c55e',
+              'primary': '#4fb3ff',
+              'secondary': '#9ccfff',
+              'background': '#141415',
+              'surface': '#19191b',
+              'surface-light': '#232325',
+              'on-background': '#ededed',
+              'on-surface': '#ededed',
+              'success': '#4cc38a',
+            },
+            variables: {
+              'border-color': '#ededed',
+              'border-opacity': 0.08,
+              'medium-emphasis-opacity': 0.68,
             },
           },
         },

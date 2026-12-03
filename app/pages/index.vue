@@ -3,99 +3,234 @@ const { t } = useI18n()
 
 const { data: sections } = await useFetch<ProjectSections>('/api/projects', { default: () => ({}) })
 
-// подпись под фото появляется плавно после загрузки страницы в браузере
-const show = ref(false)
-onMounted(() => {
-  show.value = true
-})
+// Названия разделов — имена технологий, одинаковые на всех языках
+const groupTitles: Record<string, string> = {
+  php: 'PHP',
+  symfony: 'Symfony',
+  laravel: 'Laravel',
+  nuxt: 'Nuxt',
+  ddd: 'DDD',
+}
+
+// Имя репозитория берём из ссылки на GitHub: так все названия в одном виде, как в git
+const repoSlug = (url: string) => url.replace(/\/+$/, '').split('/').pop() ?? url
+
+const skills = ['php', 'mysql', 'js'] as const
 </script>
 
+<!-- один корневой элемент: Nuxt требует его у страниц для переходов -->
 <template>
-  <section class="mb-8">
-    <h1 class="text-h4 text-primary mb-2">{{ t('home.welcome') }}</h1>
-    <p class="text-body-1">{{ t('home.description') }}</p>
-  </section>
-
-  <v-row align="center" class="mb-8">
-    <v-col cols="12" sm="auto" class="text-center">
+  <div>
+    <section class="intro">
       <NuxtImg
         src="/images/new_my_foto.png"
         loading="lazy"
         placeholder="blur"
-        width="220"
+        width="200"
         class="photo"
         :alt="t('home.photo_alt')"
       />
-      <Transition name="fade-slow" appear>
-        <div v-if="show" class="text-caption text-success mt-1">{{ t('home.lazy_load') }}</div>
-      </Transition>
-    </v-col>
 
-    <v-col cols="12" sm>
-      <h2 class="text-h5 mb-3">{{ t('home.name') }}</h2>
-      <div class="d-flex flex-wrap ga-2">
-        <v-chip prepend-icon="mdi-language-php" color="primary" variant="tonal">{{ t('home.skills.php') }}</v-chip>
-        <v-chip prepend-icon="mdi-database" color="primary" variant="tonal">{{ t('home.skills.mysql') }}</v-chip>
-        <v-chip prepend-icon="mdi-vuejs" color="primary" variant="tonal">{{ t('home.skills.js') }}</v-chip>
+      <div>
+        <h1 class="text-h4 mb-1">
+          {{ t('home.name') }}
+        </h1>
+        <p class="text-h6 font-weight-regular text-medium-emphasis mb-3">
+          {{ t('home.role') }}
+        </p>
+        <p class="text-body-1 text-medium-emphasis mb-4">
+          {{ t('home.description') }}
+        </p>
+        <ul class="tags">
+          <li
+            v-for="skill in skills"
+            :key="skill"
+            class="tag"
+          >
+            {{ t(`home.skills.${skill}`) }}
+          </li>
+        </ul>
       </div>
-    </v-col>
-  </v-row>
+    </section>
 
-  <h2 class="text-h6 mb-3">{{ t('home.repositories') }}</h2>
-  <!-- готовый аккордеон Vuetify: клавиатура, aria-expanded и анимация из коробки -->
-  <v-expansion-panels variant="accordion">
-    <v-expansion-panel v-for="(items, name) in sections" :key="name">
-      <v-expansion-panel-title>
-        <span class="font-weight-bold text-uppercase">{{ name }}</span>
-        <span class="text-medium-emphasis text-caption ml-2">({{ items.length }})</span>
-      </v-expansion-panel-title>
+    <section class="mt-12">
+      <h2 class="text-h6 mb-4">
+        {{ t('home.repositories') }}
+      </h2>
 
-      <v-expansion-panel-text>
-        <v-list density="comfortable" bg-color="transparent">
-          <v-list-item
+      <!-- все репозитории сразу на виду: их немного, а это главное содержимое страницы -->
+      <div
+        v-for="(items, name) in sections"
+        :key="name"
+        class="repo-group"
+      >
+        <h3 class="group-title">
+          {{ groupTitles[name] ?? name }}
+          <span class="count mono">{{ items.length }}</span>
+        </h3>
+
+        <ul class="repo-list">
+          <li
             v-for="project in items"
             :key="project.git"
-            :title="project.name"
-            :subtitle="project.description"
-            prepend-icon="mdi-folder-outline"
           >
-            <template #append>
-              <v-btn
-                :href="project.git"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="tonal"
-                color="primary"
-                size="small"
-                prepend-icon="mdi-github"
-              >
-                {{ t('button.open') }}
-              </v-btn>
-            </template>
-          </v-list-item>
-        </v-list>
-      </v-expansion-panel-text>
-    </v-expansion-panel>
-  </v-expansion-panels>
+            <a
+              :href="project.git"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="repo"
+            >
+              <span class="repo-slug mono">{{ repoSlug(project.git) }}</span>
+              <span class="repo-desc">{{ project.description }}</span>
+              <v-icon
+                icon="mdi-arrow-top-right"
+                size="16"
+                class="repo-icon"
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
 </template>
 
 <style scoped>
+.intro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
 .photo {
+  display: block;
   max-width: 100%;
   height: auto;
   border-radius: 12px;
 }
 
-.fade-slow-enter-active {
-  transition: opacity 2s ease;
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
 }
 
-.fade-slow-enter-from {
-  opacity: 0;
+/* раздел: слева название и число, справа список — как колонки в выводе git */
+.repo-group {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+.group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.count {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+}
+
+.repo {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) 1fr 16px;
+  gap: 16px;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.repo:hover {
+  background: rgb(var(--v-theme-surface-light));
+}
+
+.repo:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}
+
+.repo-slug {
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.repo:hover .repo-slug {
+  color: rgb(var(--v-theme-primary));
+}
+
+.repo-desc {
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.repo-icon {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+@media (max-width: 600px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .photo {
+    width: 160px;
+  }
+
+  .repo-group {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .repo {
+    grid-template-columns: 1fr 16px;
+    gap: 4px 12px;
+  }
+
+  .repo-slug {
+    grid-column: 1;
+  }
+
+  .repo-desc {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .repo-icon {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-slow-enter-active {
+  .repo {
     transition: none;
   }
 }
