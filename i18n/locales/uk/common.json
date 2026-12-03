@@ -9,7 +9,13 @@
     "technologies": "Технології",
     "language": "Мова",
     "theme_light": "Увімкнути світлу тему",
-    "theme_dark": "Увімкнути темну тему"
+    "theme_dark": "Увімкнути темну тему",
+    "design": "Дизайн"
+  },
+  "design": {
+    "quiet": "Тихий",
+    "editorial": "Редакційний",
+    "bold": "Сміливий"
   },
   "button": {
     "open": "Відкрити",

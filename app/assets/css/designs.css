@@ -1,0 +1,113 @@
+/*
+ * Переключаемые дизайны сайта (composables/useSiteDesign.ts).
+ *
+ * Дизайн = набор переменных ниже + своя пара тем Vuetify (цвета — в nuxt.config.ts).
+ * Компоненты берут шрифты, скругления, линии и вид меток только отсюда, поэтому
+ * новый дизайн — это новый блок переменных и пара тем, без правки страниц.
+ * Класс design-<имя> ставит layouts/default.vue на v-app.
+ */
+
+/* --- «Тихий» (по умолчанию): системный шрифт, тонкие линии, моноширинные метки ---
+ * Не :root, а v-app: там же Vuetify объявляет цвета темы, а дизайн — свой класс.
+ * Переменная вычисляется там, где объявлена, поэтому ссылки на цвета темы и на --d-radius-*
+ * должны жить на том же элементе, иначе смена темы или дизайна их не затронет. */
+.v-application {
+  --d-display-size: 2.125rem;
+  --d-display-weight: 500;
+  --d-display-tracking: 0;
+  --d-display-line: 1.2;
+  --d-section-weight: 500;
+
+  --d-role-font: inherit;
+  --d-role-style: normal;
+  --d-role-weight: 400;
+
+  --d-group-font: inherit;
+  --d-group-size: 15px;
+  --d-group-weight: 500;
+
+  --d-radius-s: 6px;
+  --d-radius-m: 8px;
+  --d-radius-l: 12px;
+
+  --d-hairline: rgba(var(--v-border-color), var(--v-border-opacity));
+  --d-rule: 1px solid var(--d-hairline);
+
+  --d-tag-bg: rgb(var(--v-theme-surface-light));
+  --d-tag-fg: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  --d-tag-border: 1px solid var(--d-hairline);
+  --d-tag-font: var(--font-mono);
+  --d-tag-radius: var(--d-radius-s);
+  --d-tag-size: 13px;
+
+  --d-photo-filter: none;
+  --d-photo-border: none;
+  --d-photo-shadow: none;
+}
+
+/* --- «Редакционный»: как журнал — антиква в заголовках, бумажный фон, линейки, фото в ч/б --- */
+.design-editorial {
+  --v-font-heading: 'Literata', Georgia, 'Times New Roman', serif;
+
+  /* на телефоне имя мельче: от 36px до 52px по ширине экрана */
+  --d-display-size: clamp(2.25rem, 1.5rem + 3.5vw, 3.25rem);
+  --d-display-weight: 500;
+  --d-display-tracking: -0.015em;
+  --d-display-line: 1.08;
+
+  --d-role-font: 'Literata', Georgia, serif;
+  --d-role-style: italic;
+
+  --d-group-font: 'Literata', Georgia, serif;
+  --d-group-size: 18px;
+
+  --d-radius-s: 0;
+  --d-radius-m: 0;
+  --d-radius-l: 0;
+
+  /* верхняя линейка раздела — во всю силу цвета текста, как в газете */
+  --d-rule: 2px solid rgb(var(--v-theme-on-surface));
+
+  --d-tag-bg: transparent;
+  --d-tag-font: 'Literata', Georgia, serif;
+  --d-tag-size: 14px;
+
+  --d-photo-filter: grayscale(1) contrast(1.05);
+}
+
+/* --- «Смелый»: широкий плотный гротеск, контраст, метки-таблетки, жёсткая тень у фото --- */
+.design-bold {
+  --v-font-heading: 'Unbounded', system-ui, sans-serif;
+
+  --d-display-size: clamp(2.125rem, 1.5rem + 3vw, 3rem);
+  --d-display-weight: 700;
+  --d-display-tracking: -0.02em;
+  --d-display-line: 1.05;
+
+  --d-role-weight: 500;
+
+  --d-group-font: 'Unbounded', system-ui, sans-serif;
+  --d-group-size: 15px;
+  --d-group-weight: 600;
+  --d-section-weight: 600;
+
+  --d-radius-s: 999px;
+  --d-radius-m: 12px;
+  --d-radius-l: 20px;
+
+  --d-rule: 2px solid rgb(var(--v-theme-on-surface));
+
+  /* метка — инверсия: цвет текста фоном */
+  --d-tag-bg: rgb(var(--v-theme-on-surface));
+  --d-tag-fg: rgb(var(--v-theme-background));
+  --d-tag-border: 1px solid transparent;
+
+  --d-photo-border: 2px solid rgb(var(--v-theme-on-surface));
+  --d-photo-shadow: 6px 6px 0 rgb(var(--v-theme-primary));
+}
+
+/* заголовки Vuetify (text-h*) в нестандартных дизайнах — без разрядки «под Roboto» */
+.design-editorial :is(h1, h2, h3),
+.design-bold :is(h1, h2, h3) {
+  letter-spacing: var(--d-display-tracking);
+}
