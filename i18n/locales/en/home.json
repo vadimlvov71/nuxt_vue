@@ -11,6 +11,7 @@
     },
     "repositories": "Git repositories",
     "show_more": "Show {n} more",
-    "show_less": "Show less"
+    "show_less": "Show less",
+    "lazy_load": "lazy load"
   }
 }
