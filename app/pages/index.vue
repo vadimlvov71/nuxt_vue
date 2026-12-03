@@ -46,20 +46,28 @@ const skills = ['php', 'mysql', 'js'] as const
 <template>
   <div>
     <section class="intro">
-      <NuxtImg
-        src="/images/new_my_foto.png"
-        loading="lazy"
-        placeholder
-        width="200"
-        class="photo"
-        :alt="t('home.photo_alt')"
-      />
+      <!-- Фото появляется с задержкой. Под ним мигает надпись «lazy load»: видна, пока фото
+           не появилось или ещё грузится (прозрачная, ещё не загруженная картинка её не закрывает) -->
+      <div class="photo-frame">
+        <span
+          class="photo-placeholder mono"
+          aria-hidden="true"
+        >{{ t('home.lazy_load') }}</span>
+        <NuxtImg
+          src="/images/new_my_foto.png"
+          loading="lazy"
+          width="200"
+          height="147"
+          class="photo"
+          :alt="t('home.photo_alt')"
+        />
+      </div>
 
       <div>
-        <h1 class="text-h4 font-weight-medium mb-1">
+        <h1 class="text-h4 font-weight-medium mb-1 enter-from-top">
           {{ t('home.name') }}
         </h1>
-        <p class="text-h6 font-weight-regular text-medium-emphasis mb-3">
+        <p class="text-h6 font-weight-regular text-medium-emphasis mb-3 enter-from-right">
           {{ t('home.role') }}
         </p>
         <p class="text-body-1 text-medium-emphasis mb-4">
@@ -157,13 +165,89 @@ const skills = ['php', 'mysql', 'js'] as const
   grid-template-columns: auto 1fr;
   gap: 32px;
   align-items: center;
+  /* строка, въезжающая справа, не должна давать горизонтальную прокрутку */
+  overflow-x: clip;
+}
+
+/* --- Появление при загрузке: только opacity и transform, одна кривая для всех --- */
+.intro {
+  --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* имя — сверху */
+.enter-from-top {
+  animation: enter-from-top 800ms var(--enter-ease) both;
+}
+
+/* должность — справа, чуть позже имени */
+.enter-from-right {
+  animation: enter-from-right 800ms var(--enter-ease) 200ms both;
+}
+
+@keyframes enter-from-top {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes enter-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+/* рамка фото: место занято сразу (600×440), поэтому текст рядом не прыгает */
+.photo-frame {
+  position: relative;
+  width: 200px;
+  aspect-ratio: 600 / 440;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgb(var(--v-theme-surface-light));
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  animation: placeholder-blink 1.6s ease-in-out infinite;
 }
 
 .photo {
+  position: relative;
   display: block;
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: photo-in 600ms var(--enter-ease) 1.2s both;
+}
+
+@keyframes placeholder-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* кто отключил анимации в системе — видит всё сразу, без движения и мигания */
+@media (prefers-reduced-motion: reduce) {
+  .enter-from-top,
+  .enter-from-right,
+  .photo,
+  .photo-placeholder {
+    animation: none;
+  }
 }
 
 .tags {
@@ -237,7 +321,7 @@ const skills = ['php', 'mysql', 'js'] as const
     gap: 24px;
   }
 
-  .photo {
+  .photo-frame {
     width: 160px;
   }
 }

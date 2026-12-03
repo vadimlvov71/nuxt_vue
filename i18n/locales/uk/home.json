@@ -11,6 +11,7 @@
     },
     "repositories": "Git-репозиторії",
     "show_more": "Показати ще {n}",
-    "show_less": "Згорнути"
+    "show_less": "Згорнути",
+    "lazy_load": "lazy load"
   }
 }
