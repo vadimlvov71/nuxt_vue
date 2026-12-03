@@ -9,6 +9,7 @@ const jobs: Job[] = [
   { id: 4, name: 'BlueBox Worldwide', description: 'Legacy PHP, Google Charts, Mapbox', from: '2024-06', to: '2025-04' },
   { id: 5, name: 'OSF Digital', description: 'Slim Framework, AWS, Okta', from: '2023-03', to: '2023-09' },
   { id: 6, name: 'VEO', description: 'Symfony', from: '2021-12', to: '2022-10' },
+  { id: 7, name: 'AIT', description: 'Yii2, Symfony, React, Laravel', from: '2019-01', to: '2021-12' },
 ]
 
 export default defineEventHandler((): Job[] => jobs)
