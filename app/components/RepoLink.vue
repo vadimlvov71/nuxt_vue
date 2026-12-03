@@ -1,5 +1,11 @@
 <script setup lang="ts">
-const props = defineProps<{ project: Project }>()
+// linkIcon — иконка ссылки на GitHub справа: имя иконки MDI ('mdi-github')
+// или 'text:<слово>' — тогда вместо иконки маленькая моноширинная метка с этим словом
+const props = withDefaults(defineProps<{ project: Project, linkIcon?: string }>(), {
+  linkIcon: 'mdi-github',
+})
+
+const linkText = computed(() => props.linkIcon.startsWith('text:') ? props.linkIcon.slice(5) : null)
 
 // Имя репозитория берём из ссылки на GitHub: так все названия в одном виде, как в git
 const slug = computed(() => props.project.git.replace(/\/+$/, '').split('/').pop() ?? props.project.git)
@@ -13,11 +19,23 @@ const slug = computed(() => props.project.git.replace(/\/+$/, '').split('/').pop
     rel="noopener noreferrer"
     class="repo"
   >
+    <v-icon
+      icon="mdi-folder-outline"
+      size="18"
+      class="repo-folder"
+      aria-hidden="true"
+    />
     <span class="repo-slug mono">{{ slug }}</span>
     <span class="repo-desc">{{ project.description }}</span>
+    <span
+      v-if="linkText"
+      class="repo-badge mono"
+      aria-hidden="true"
+    >{{ linkText }}</span>
     <v-icon
-      icon="mdi-arrow-top-right"
-      size="16"
+      v-else
+      :icon="linkIcon"
+      size="18"
       class="repo-icon"
       aria-hidden="true"
     />
@@ -27,7 +45,7 @@ const slug = computed(() => props.project.git.replace(/\/+$/, '').split('/').pop
 <style scoped>
 .repo {
   display: grid;
-  grid-template-columns: minmax(0, 320px) 1fr 16px;
+  grid-template-columns: 18px minmax(0, 320px) 1fr auto;
   gap: 16px;
   align-items: center;
   min-height: 40px;
@@ -63,24 +81,41 @@ const slug = computed(() => props.project.git.replace(/\/+$/, '').split('/').pop
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 
+.repo-folder,
 .repo-icon {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 
-/* на телефоне: название и описание друг под другом, стрелка справа */
+.repo:hover .repo-icon,
+.repo:hover .repo-badge {
+  color: rgb(var(--v-theme-primary));
+}
+
+/* вариант «text:git»: слово в тонкой рамке, как метки версий */
+.repo-badge {
+  padding: 0 6px;
+  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+/* на телефоне: иконка папки и название в первой строке, описание под названием, ссылка справа */
 @media (max-width: 600px) {
   .repo {
-    grid-template-columns: 1fr 16px;
+    grid-template-columns: 18px 1fr auto;
     gap: 4px 12px;
   }
 
   .repo-desc {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 2;
   }
 
-  .repo-icon {
-    grid-column: 2;
+  .repo-icon,
+  .repo-badge {
+    grid-column: 3;
     grid-row: 1;
   }
 }
