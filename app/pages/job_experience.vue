@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, te } = useI18n()
 const { data: jobs, status, error, refresh } = await useFetch<Job[]>('/api/jobs')
 
 // функции, а не строки: иначе после переключения языка заголовок остался бы прежним
@@ -11,7 +11,19 @@ useSeoMeta({
 })
 
 // текущее место работы — единственное, отмеченное акцентным цветом
-const isCurrent = (job: Job) => job.to === 'Present'
+const isCurrent = (job: Job) => job.to === null
+
+// '2025-04' → «April 2025» / «Квітень 2025»
+const formatMonth = (value: string) => {
+  const [year, month] = value.split('-')
+  return `${t(`jobs.months.${Number(month)}`)} ${year}`
+}
+
+// перевод названия и описания, если он есть для текущего языка, иначе — текст из API
+const jobText = (job: Job, field: 'name' | 'description') => {
+  const key = `jobs.items.${job.id}.${field}`
+  return te(key) ? t(key) : job[field]
+}
 </script>
 
 <!-- один корневой элемент: Nuxt требует его у страниц для переходов -->
@@ -61,9 +73,13 @@ const isCurrent = (job: Job) => job.to === 'Present'
         :class="{ 'job--current': isCurrent(job) }"
       >
         <p class="job-dates mono">
-          <span>{{ job.from }}</span>
+          <time :datetime="job.from">{{ formatMonth(job.from) }}</time>
           <span class="job-dates-sep">—</span>
-          <span>{{ job.to }}</span>
+          <time
+            v-if="job.to"
+            :datetime="job.to"
+          >{{ formatMonth(job.to) }}</time>
+          <span v-else>{{ t('jobs.present') }}</span>
         </p>
 
         <span
@@ -73,10 +89,10 @@ const isCurrent = (job: Job) => job.to === 'Present'
 
         <div class="job-body">
           <h2 class="job-name">
-            {{ job.name }}
+            {{ jobText(job, 'name') }}
           </h2>
           <p class="job-desc">
-            {{ job.description }}
+            {{ jobText(job, 'description') }}
           </p>
         </div>
       </li>
@@ -108,7 +124,7 @@ const isCurrent = (job: Job) => job.to === 'Present'
 .job {
   position: relative;
   display: grid;
-  grid-template-columns: 220px 24px 1fr;
+  grid-template-columns: 240px 24px 1fr;
   column-gap: 16px;
   padding-bottom: 28px;
 }
@@ -119,7 +135,7 @@ const isCurrent = (job: Job) => job.to === 'Present'
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(220px + 16px + 12px - 0.5px);
+  left: calc(240px + 16px + 12px - 0.5px);
   width: 1px;
   background: rgba(var(--v-border-color), 0.16);
 }
