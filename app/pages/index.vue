@@ -64,10 +64,10 @@ const skills = ['php', 'mysql', 'js'] as const
       </div>
 
       <div>
-        <h1 class="text-h4 font-weight-medium mb-1 enter-from-top">
+        <h1 class="display mb-1 enter-from-top">
           {{ t('home.name') }}
         </h1>
-        <p class="text-h6 font-weight-regular text-medium-emphasis mb-3 enter-from-right">
+        <p class="role text-h6 text-medium-emphasis mb-3 enter-from-right">
           {{ t('home.role') }}
         </p>
         <p class="text-body-1 text-medium-emphasis mb-4">
@@ -86,7 +86,7 @@ const skills = ['php', 'mysql', 'js'] as const
     </section>
 
     <section class="mt-12">
-      <h2 class="text-h6 font-weight-medium mb-4">
+      <h2 class="section-title text-h6 mb-4">
         {{ t('home.repositories') }}
       </h2>
 
@@ -169,6 +169,26 @@ const skills = ['php', 'mysql', 'js'] as const
   overflow-x: clip;
 }
 
+/* имя и должность: шрифт, размер и начертание задаёт дизайн (assets/css/designs.css) */
+.display {
+  font-family: var(--v-font-heading, var(--v-font-body, inherit));
+  font-size: var(--d-display-size);
+  font-weight: var(--d-display-weight);
+  line-height: var(--d-display-line);
+  letter-spacing: var(--d-display-tracking);
+}
+
+.section-title {
+  font-family: var(--v-font-heading, var(--v-font-body, inherit));
+  font-weight: var(--d-section-weight);
+}
+
+.role {
+  font-family: var(--d-role-font);
+  font-style: var(--d-role-style);
+  font-weight: var(--d-role-weight);
+}
+
 /* --- Появление при загрузке: только opacity и transform, одна кривая для всех --- */
 .intro {
   --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -203,9 +223,11 @@ const skills = ['php', 'mysql', 'js'] as const
   position: relative;
   width: 200px;
   aspect-ratio: 600 / 440;
-  border-radius: 12px;
+  border: var(--d-photo-border);
+  border-radius: var(--d-radius-l);
   overflow: hidden;
   background: rgb(var(--v-theme-surface-light));
+  box-shadow: var(--d-photo-shadow);
 }
 
 .photo-placeholder {
@@ -225,6 +247,7 @@ const skills = ['php', 'mysql', 'js'] as const
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: var(--d-photo-filter);
   animation: photo-in 600ms var(--enter-ease) 1.2s both;
 }
 
@@ -261,12 +284,12 @@ const skills = ['php', 'mysql', 'js'] as const
 
 /* аккордеон в стиле страницы: без фона и теней, разделы делят тонкие линии */
 .repo-panels {
-  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-top: var(--d-rule);
 }
 
 .repo-panels :deep(.v-expansion-panel) {
   background: transparent;
-  border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-bottom: 1px solid var(--d-hairline);
   border-radius: 0;
 }
 
@@ -278,7 +301,7 @@ const skills = ['php', 'mysql', 'js'] as const
 .repo-panels :deep(.v-expansion-panel-title) {
   min-height: 48px;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--d-radius-m);
   font-size: 15px;
 }
 
@@ -291,7 +314,9 @@ const skills = ['php', 'mysql', 'js'] as const
 }
 
 .group-name {
-  font-weight: 500;
+  font-family: var(--d-group-font);
+  font-size: var(--d-group-size);
+  font-weight: var(--d-group-weight);
   color: rgb(var(--v-theme-primary));
 }
 

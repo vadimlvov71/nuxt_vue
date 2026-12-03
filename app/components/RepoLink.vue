@@ -50,7 +50,7 @@ const slug = computed(() => props.project.git.replace(/\/+$/, '').split('/').pop
   align-items: center;
   min-height: 40px;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--d-radius-m);
   color: inherit;
   text-decoration: none;
   transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -94,8 +94,8 @@ const slug = computed(() => props.project.git.replace(/\/+$/, '').split('/').pop
 /* вариант «text:git»: слово в тонкой рамке, как метки версий */
 .repo-badge {
   padding: 0 6px;
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-  border-radius: 4px;
+  border: 1px solid var(--d-hairline);
+  border-radius: var(--d-radius-s);
   font-size: 12px;
   line-height: 18px;
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));

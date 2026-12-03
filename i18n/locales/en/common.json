@@ -9,7 +9,13 @@
     "technologies": "Technologies",
     "language": "Language",
     "theme_light": "Switch to light theme",
-    "theme_dark": "Switch to dark theme"
+    "theme_dark": "Switch to dark theme",
+    "design": "Design"
+  },
+  "design": {
+    "quiet": "Quiet",
+    "editorial": "Editorial",
+    "bold": "Bold"
   },
   "button": {
     "open": "Open",

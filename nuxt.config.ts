@@ -13,8 +13,8 @@ export default defineNuxtConfig({
     },
   },
 
-  // общие стили: моноширинный шрифт для меток версий и названий репозиториев
-  css: ['~/assets/css/main.css'],
+  // общие стили: моноширинный шрифт для меток; переменные дизайнов и их шрифты (useSiteDesign)
+  css: ['~/assets/css/main.css', '~/assets/css/fonts.css', '~/assets/css/designs.css'],
 
   ignore: ['**/*.test.*', 'docs/**'],
 
@@ -79,7 +79,7 @@ export default defineNuxtConfig({
           // Нейтральные цвета — серая шкала (graphite), акцент — один синий и только на важном.
           // primary в светлой теме чуть темнее #007acc: белый текст на нём и он сам как текст
           // на светлом фоне дают контраст 4.5:1 (у #007acc на #fafafa меньше).
-          light: {
+          'light': {
             dark: false,
             colors: {
               'primary': '#006cb8',
@@ -97,7 +97,7 @@ export default defineNuxtConfig({
               'medium-emphasis-opacity': 0.7,
             },
           },
-          dark: {
+          'dark': {
             dark: true,
             colors: {
               'primary': '#4fb3ff',
@@ -113,6 +113,80 @@ export default defineNuxtConfig({
               'border-color': '#ededed',
               'border-opacity': 0.08,
               'medium-emphasis-opacity': 0.68,
+            },
+          },
+          // Дизайны «Редакционный» и «Смелый» (composables/useSiteDesign.ts): своя пара тем у каждого.
+          // Акцент и текст на фоне — контраст не ниже 4.5:1, как у light/dark выше.
+          'editorial-light': {
+            dark: false,
+            colors: {
+              'primary': '#8c2f1b',
+              'secondary': '#5c4a3a',
+              'background': '#f6f2ea',
+              'surface': '#fbf9f4',
+              'surface-light': '#efe9dd',
+              'on-background': '#1c1917',
+              'on-surface': '#1c1917',
+              'success': '#3f7d3a',
+            },
+            variables: {
+              'border-color': '#1c1917',
+              'border-opacity': 0.12,
+              'medium-emphasis-opacity': 0.72,
+            },
+          },
+          'editorial-dark': {
+            dark: true,
+            colors: {
+              'primary': '#e8a48a',
+              'secondary': '#cbb8a4',
+              'background': '#15130f',
+              'surface': '#1b1915',
+              'surface-light': '#25221c',
+              'on-background': '#ece5d8',
+              'on-surface': '#ece5d8',
+              'success': '#8cc084',
+            },
+            variables: {
+              'border-color': '#ece5d8',
+              'border-opacity': 0.1,
+              'medium-emphasis-opacity': 0.7,
+            },
+          },
+          'bold-light': {
+            dark: false,
+            colors: {
+              'primary': '#c2410c',
+              'secondary': '#0a0a0a',
+              'background': '#ffffff',
+              'surface': '#ffffff',
+              'surface-light': '#f1f1ee',
+              'on-background': '#0a0a0a',
+              'on-surface': '#0a0a0a',
+              'success': '#15803d',
+            },
+            variables: {
+              'border-color': '#0a0a0a',
+              'border-opacity': 0.12,
+              'medium-emphasis-opacity': 0.72,
+            },
+          },
+          'bold-dark': {
+            dark: true,
+            colors: {
+              'primary': '#ff7a3d',
+              'secondary': '#f5f5f0',
+              'background': '#0b0b0b',
+              'surface': '#111111',
+              'surface-light': '#1c1c1c',
+              'on-background': '#f5f5f0',
+              'on-surface': '#f5f5f0',
+              'success': '#4ade80',
+            },
+            variables: {
+              'border-color': '#f5f5f0',
+              'border-opacity': 0.1,
+              'medium-emphasis-opacity': 0.7,
             },
           },
         },
