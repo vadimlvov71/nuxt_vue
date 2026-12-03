@@ -9,6 +9,8 @@
       "mysql": "MySQL 5.7–8.3",
       "js": "React, Vue 2/3, Nuxt 4"
     },
-    "repositories": "Git repositories"
+    "repositories": "Git repositories",
+    "show_more": "Show {n} more",
+    "show_less": "Show less"
   }
 }

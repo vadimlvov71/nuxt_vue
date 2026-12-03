@@ -12,8 +12,22 @@ const groupTitles: Record<string, string> = {
   ddd: 'DDD',
 }
 
-// Имя репозитория берём из ссылки на GitHub: так все названия в одном виде, как в git
-const repoSlug = (url: string) => url.replace(/\/+$/, '').split('/').pop() ?? url
+// Раздел, в котором больше MAX_VISIBLE репозиториев, открывается с первыми COLLAPSED,
+// остальные — по кнопке «Показать ещё»
+const MAX_VISIBLE = 3
+const COLLAPSED = 2
+const hasMore = (items: Project[]) => items.length > MAX_VISIBLE
+const shown = (items: Project[]) => hasMore(items) ? items.slice(0, COLLAPSED) : items
+const hidden = (items: Project[]) => hasMore(items) ? items.slice(COLLAPSED) : []
+
+// первый раздел открыт сразу — видно, что внутри
+const openGroup = ref<string | undefined>(Object.keys(sections.value)[0])
+
+// разделы, где нажали «Показать ещё»
+const expanded = ref<Record<string, boolean>>({})
+const toggleMore = (name: string) => {
+  expanded.value[name] = !expanded.value[name]
+}
 
 const skills = ['php', 'mysql', 'js'] as const
 </script>
@@ -58,40 +72,65 @@ const skills = ['php', 'mysql', 'js'] as const
         {{ t('home.repositories') }}
       </h2>
 
-      <!-- все репозитории сразу на виду: их немного, а это главное содержимое страницы -->
-      <div
-        v-for="(items, name) in sections"
-        :key="name"
-        class="repo-group"
+      <!-- аккордеон Vuetify: клавиатура, aria-expanded и плавное открытие из коробки -->
+      <v-expansion-panels
+        v-model="openGroup"
+        class="repo-panels"
+        variant="accordion"
+        flat
+        static
       >
-        <h3 class="group-title">
-          {{ groupTitles[name] ?? name }}
-          <span class="count mono">{{ items.length }}</span>
-        </h3>
+        <v-expansion-panel
+          v-for="(items, name) in sections"
+          :key="name"
+          :value="name"
+        >
+          <v-expansion-panel-title>
+            <span class="group-name">{{ groupTitles[name] ?? name }}</span>
+            <span class="count mono">{{ items.length }}</span>
+          </v-expansion-panel-title>
 
-        <ul class="repo-list">
-          <li
-            v-for="project in items"
-            :key="project.git"
-          >
-            <a
-              :href="project.git"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="repo"
-            >
-              <span class="repo-slug mono">{{ repoSlug(project.git) }}</span>
-              <span class="repo-desc">{{ project.description }}</span>
-              <v-icon
-                icon="mdi-arrow-top-right"
-                size="16"
-                class="repo-icon"
-                aria-hidden="true"
-              />
-            </a>
-          </li>
-        </ul>
-      </div>
+          <v-expansion-panel-text>
+            <ul class="repo-list">
+              <li
+                v-for="project in shown(items)"
+                :key="project.git"
+              >
+                <RepoLink :project="project" />
+              </li>
+            </ul>
+
+            <template v-if="hasMore(items)">
+              <v-expand-transition>
+                <ul
+                  v-show="expanded[name]"
+                  :id="`more-${name}`"
+                  class="repo-list pt-1"
+                >
+                  <li
+                    v-for="project in hidden(items)"
+                    :key="project.git"
+                  >
+                    <RepoLink :project="project" />
+                  </li>
+                </ul>
+              </v-expand-transition>
+
+              <v-btn
+                :aria-expanded="expanded[name] ? 'true' : 'false'"
+                :aria-controls="`more-${name}`"
+                :append-icon="expanded[name] ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+                variant="text"
+                size="small"
+                class="more text-none mt-1"
+                @click="toggleMore(name)"
+              >
+                {{ expanded[name] ? t('home.show_less') : t('home.show_more', { n: hidden(items).length }) }}
+              </v-btn>
+            </template>
+          </v-expansion-panel-text>
+        </v-expansion-panel>
+      </v-expansion-panels>
     </section>
   </div>
 </template>
@@ -120,29 +159,44 @@ const skills = ['php', 'mysql', 'js'] as const
   padding: 0;
 }
 
-/* раздел: слева название и число, справа список — как колонки в выводе git */
-.repo-group {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 16px;
-  padding: 16px 0;
+/* аккордеон в стиле страницы: без фона и теней, разделы делят тонкие линии */
+.repo-panels {
   border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
 }
 
-.group-title {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0;
-  padding-top: 8px;
-  font-size: 14px;
-  line-height: 20px;
+.repo-panels :deep(.v-expansion-panel) {
+  background: transparent;
+  border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-radius: 0;
+}
+
+/* у Vuetify между панелями своя линия — она дублирует нашу */
+.repo-panels :deep(.v-expansion-panel::after) {
+  display: none;
+}
+
+.repo-panels :deep(.v-expansion-panel-title) {
+  min-height: 48px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.repo-panels :deep(.v-expansion-panel-title--active) {
+  min-height: 48px;
+}
+
+.repo-panels :deep(.v-expansion-panel-text__wrapper) {
+  padding: 0 0 12px;
+}
+
+.group-name {
   font-weight: 500;
 }
 
 .count {
+  margin-left: 8px;
   font-size: 12px;
-  font-weight: 400;
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 
@@ -155,45 +209,8 @@ const skills = ['php', 'mysql', 'js'] as const
   padding: 0;
 }
 
-.repo {
-  display: grid;
-  grid-template-columns: minmax(0, 320px) 1fr 16px;
-  gap: 16px;
-  align-items: center;
-  min-height: 40px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  color: inherit;
-  text-decoration: none;
-  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.repo:hover {
-  background: rgb(var(--v-theme-surface-light));
-}
-
-.repo:focus-visible {
-  outline: 2px solid rgb(var(--v-theme-primary));
-  outline-offset: 2px;
-}
-
-.repo-slug {
-  font-size: 14px;
-  line-height: 20px;
-  overflow-wrap: anywhere;
-}
-
-.repo:hover .repo-slug {
-  color: rgb(var(--v-theme-primary));
-}
-
-.repo-desc {
-  font-size: 14px;
-  line-height: 20px;
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-}
-
-.repo-icon {
+.more {
+  margin-left: 4px;
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 
@@ -205,36 +222,6 @@ const skills = ['php', 'mysql', 'js'] as const
 
   .photo {
     width: 160px;
-  }
-
-  .repo-group {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .repo {
-    grid-template-columns: 1fr 16px;
-    gap: 4px 12px;
-  }
-
-  .repo-slug {
-    grid-column: 1;
-  }
-
-  .repo-desc {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .repo-icon {
-    grid-column: 2;
-    grid-row: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .repo {
-    transition: none;
   }
 }
 </style>
