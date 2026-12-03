@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxtjs/i18n', '@nuxt/image', 'vuetify-nuxt-module'],
+  modules: ['@nuxt/eslint', '@nuxtjs/i18n', '@nuxt/image', 'vuetify-nuxt-module'],
 
   // Заголовок, description, lang и hreflang задаёт layouts/default.vue (с учётом языка).
   app: {
@@ -13,18 +13,27 @@ export default defineNuxtConfig({
     },
   },
 
+  ignore: ['**/*.test.*', 'docs/**'],
+
   devServer: {
     host: '0.0.0.0',
     port: 3000,
   },
 
-  ignore: ['**/*.test.*', 'docs/**'],
-
   vite: {
     server: { watch: { ignored: ['**/node_modules/**', '**/.git/**'] } },
   },
 
+  // типы проверяются отдельно (npm run typecheck, в CI), а не при каждой сборке:
+  // так dev-сервер и сборка не замедляются
   typescript: { typeCheck: false },
+
+  // правила ESLint: рекомендованные Nuxt + единый стиль кода (отступ 2, одинарные кавычки, без ;)
+  eslint: {
+    config: {
+      stylistic: true,
+    },
+  },
 
   i18n: {
     // для canonical и hreflang; на проде задаётся переменной NUXT_PUBLIC_I18N_BASE_URL
