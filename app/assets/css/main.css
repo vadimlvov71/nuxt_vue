@@ -27,3 +27,77 @@
   font-size: var(--d-tag-size);
   line-height: 20px;
 }
+
+/* --- Страницы-«README» (AI, GEO): строки InfoRow, подзаголовки «## …», текст и метки в строке --- */
+.info-stack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+/* подзаголовок группы строк — как в Markdown: серый «##» перед текстом */
+.md-h {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 40px 0 12px;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.md-mark {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(var(--v-theme-on-surface), 0.4);
+}
+
+.row-text {
+  max-width: 640px;
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.row-text--muted {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.row-text + .row-text,
+.row-text + .tags,
+.tags + .row-text {
+  margin-top: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* метка-ссылка (репозиторий, файл): при наведении — акцентный цвет */
+.tag-link {
+  gap: 6px;
+  text-decoration: none;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tag-link:hover {
+  color: rgb(var(--v-theme-primary));
+}
+
+.tag-link:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-link {
+    transition: none;
+  }
+}

@@ -11,6 +11,7 @@ const links = [
   { to: '/job_experience', label: 'nav.job_experience', icon: 'mdi-briefcase-outline' },
   { to: '/technologies', label: 'nav.technologies', icon: 'mdi-code-tags' },
   { to: '/ai', label: 'nav.ai', icon: 'mdi-robot-outline' },
+  { to: '/geo', label: 'nav.geo', icon: 'mdi-text-box-search-outline' },
 ]
 </script>
 
@@ -93,7 +94,7 @@ const links = [
     display: none;
   }
 
-  /* четыре пункта меню (с «ШІ») должны встать в одну строку и на узком телефоне */
+  /* все пункты меню должны встать в одну строку и на узком телефоне (360px) */
   .nav-link {
     min-width: 0;
     padding: 0 10px;

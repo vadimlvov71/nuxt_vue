@@ -1,0 +1,49 @@
+{
+  "geo": {
+    "title": "GEO — visibility in AI search",
+    "description": "What is done on this site so that ChatGPT, Perplexity, Claude and AI answers in Google can find it, understand it and quote it.",
+    "intro": "Generative Engine Optimization: what is done on this site so that AI search can find it, understand it and quote it correctly.",
+    "lead": "AI search engines read pages like a careful reader with no time: they take plain text, clear facts and machine-readable data, then quote them in answers. Below is every measure on this site, with links to check each one.",
+    "lead_note": "Results are not instant: search engines need to crawl the site again, which takes from days to weeks.",
+    "sections": {
+      "done": "What is done",
+      "crawlers": "Who may read the site"
+    },
+    "items": {
+      "ssr": {
+        "title": "Text without JavaScript",
+        "text": "Pages are rendered on the server. A crawler gets the job history, technologies and texts in plain HTML, without running scripts."
+      },
+      "facts": {
+        "title": "Facts in plain sentences",
+        "text": "The home page states the key facts directly: years of experience, main stack, city, open to offers. AI answers quote exactly such sentences."
+      },
+      "jsonld": {
+        "title": "Machine-readable profile",
+        "text": "schema.org data on every page: name in two spellings, role, city, skills and links to GitHub and LinkedIn, so search engines connect the site with the profiles."
+      },
+      "urls": {
+        "title": "One address per page",
+        "text": "Each page has one main address and links to its English and Ukrainian versions. The addresses point to the real domain; before, they pointed to localhost."
+      },
+      "sitemap": {
+        "title": "Site map",
+        "text": "All pages in both languages, each with links to its other language version."
+      },
+      "llms": {
+        "title": "Summary for language models",
+        "text": "A short Markdown description of the site and its pages. The standard is only proposed and large engines barely use it yet; it costs little, so it is here."
+      }
+    },
+    "crawlers": {
+      "search": {
+        "title": "Search crawlers",
+        "text": "Allowed. These crawlers show and quote the site in AI answers."
+      },
+      "training": {
+        "title": "Training crawlers",
+        "text": "Blocked. They collect texts to train models; blocking them does not affect visibility in AI search."
+      }
+    }
+  }
+}
