@@ -18,10 +18,6 @@
         "title": "The assistant critiques",
         "text": "Points out risks and conflicts, offers alternatives, checks with code and numbers."
       },
-      "decide": {
-        "title": "I decide",
-        "text": "Accept, adjust or keep my own option. The last word is mine."
-      },
       "record": {
         "title": "We fix it in a skill",
         "text": "A short rules file the assistant reads before similar tasks."
@@ -53,6 +49,16 @@
         "proposed": "Watch the load while working.",
         "agreed": "A rule and a hook: heavy commands do not start when free memory is low."
       }
+    },
+    "skill_mode": {
+      "auto": "runs on its own",
+      "by_name": "only when called by name"
+    },
+    "skills": {
+      "unslop": "Removes the typical «AI look» from interfaces: one accent color, neutral grays, thin lines, even spacing, calm motion. The Quiet design of this site is built on its rules.",
+      "frontend_design": "The official Anthropic skill: a distinct visual direction instead of template defaults, with bold choices of type, palette and layout. Suits the Bold design.",
+      "impeccable": "24 commands for one interface: audit, critique, polish, bolder, quieter, animate. Good for checking and fine-tuning a single design.",
+      "hallmark": "Designs pages in one of four genres: editorial, modern-minimal, atmospheric, playful. Its editorial genre is close to the Editorial design."
     }
   }
 }

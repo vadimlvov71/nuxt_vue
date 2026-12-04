@@ -12,11 +12,21 @@ useSeoMeta({
 const FILE_NAME = 'AICOOPERATION.ME'
 
 // Порядок шагов и примеров; тексты — в i18n/locales/<код>/ai.json
-const steps = ['propose', 'critique', 'decide', 'record'] as const
+const steps = ['propose', 'critique', 'record'] as const
 const examples = ['theme', 'name', 'skills', 'memory'] as const
 
 // Где записаны договорённости: пути не переводятся
 const ruleFiles = ['.claude/skills/git-conventions', '.claude/skills/docs-conventions', '~/.claude/CLAUDE.md']
+
+// Дизайн-skills — каждый отдельной строкой, как группы на Technologies.
+// unslop — основа дизайна «Тихий» и срабатывает сам; остальные — только на вызов по имени
+// (так решили, чтобы стили не спорили между собой). Описания — в ai.json, ai.skills.<key>.
+const skills = [
+  { key: 'unslop', name: 'unslop', author: 'Heydamir', icon: 'mdi-broom', command: '/unslop', auto: true, repo: 'github.com/heydamir/unslop' },
+  { key: 'frontend_design', name: 'frontend-design', author: 'Anthropic', icon: 'mdi-palette-outline', command: '/frontend-design', auto: false, repo: 'github.com/anthropics/skills' },
+  { key: 'impeccable', name: 'Impeccable', author: 'Paul Bakaus', icon: 'mdi-tune-variant', command: '/impeccable audit', auto: false, repo: 'github.com/pbakaus/impeccable' },
+  { key: 'hallmark', name: 'Hallmark', author: 'Nutlope', icon: 'mdi-seal-variant', command: '/hallmark audit', auto: false, repo: 'github.com/Nutlope/hallmark' },
+]
 </script>
 
 <template>
@@ -123,6 +133,64 @@ const ruleFiles = ['.claude/skills/git-conventions', '.claude/skills/docs-conven
                 </dt>
                 <dd>{{ t(`ai.examples.${example}.agreed`) }}</dd>
               </dl>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- дизайн-skills: слева название и автор, справа — что делает, как вызвать, где взять -->
+      <article
+        v-for="skill in skills"
+        :key="skill.key"
+        class="stack-row"
+        :aria-labelledby="`skill-${skill.key}`"
+      >
+        <div>
+          <h2
+            :id="`skill-${skill.key}`"
+            class="group-title group-title--static"
+          >
+            <v-icon
+              :icon="skill.icon"
+              size="18"
+              class="group-icon"
+              aria-hidden="true"
+            />
+            <span class="group-name">{{ skill.name }}</span>
+          </h2>
+          <p class="author mono">
+            {{ skill.author }}
+          </p>
+        </div>
+
+        <div class="readme">
+          <p class="skill-text">
+            {{ t(`ai.skills.${skill.key}`) }}
+          </p>
+          <ul class="tags">
+            <li class="tag">
+              {{ skill.command }}
+            </li>
+            <li
+              class="tag"
+              :class="{ 'tag-auto': skill.auto }"
+            >
+              {{ t(skill.auto ? 'ai.skill_mode.auto' : 'ai.skill_mode.by_name') }}
+            </li>
+            <li>
+              <a
+                :href="`https://${skill.repo}`"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="tag repo-link"
+              >
+                <v-icon
+                  icon="mdi-github"
+                  size="16"
+                  aria-hidden="true"
+                />
+                {{ skill.repo.replace('github.com/', '') }}
+              </a>
             </li>
           </ul>
         </div>
@@ -276,6 +344,47 @@ const ruleFiles = ['.claude/skills/git-conventions', '.claude/skills/docs-conven
 /* решение — главное в примере: полным цветом */
 .example-body dd:last-child {
   color: rgb(var(--v-theme-on-surface));
+}
+
+/* строки skills короткие — заголовок не прилипает */
+.group-title--static {
+  position: static;
+}
+
+.author {
+  margin: 4px 0 0 28px;
+  font-size: 12px;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.skill-text {
+  margin: 4px 0 12px;
+}
+
+/* «спрацьовує сам» — у единственного такого skill (unslop) метка полным цветом */
+.tag-auto {
+  color: rgb(var(--v-theme-on-surface));
+}
+
+.repo-link {
+  gap: 6px;
+  text-decoration: none;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.repo-link:hover {
+  color: rgb(var(--v-theme-primary));
+}
+
+.repo-link:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repo-link {
+    transition: none;
+  }
 }
 
 /* на телефоне: рубрика над содержимым, без прилипания; подписи примеров над текстом */
