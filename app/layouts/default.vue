@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
 // тема Vuetify складывается из дизайна и светлой/тёмной темы: 'editorial-dark' и т. п.
 const { design, vuetifyTheme } = useSiteDesign()
 
@@ -36,7 +36,50 @@ useSeoMeta({
   description: () => t('seo.description'),
   ogTitle: () => t('seo.title'),
   ogDescription: () => t('seo.description'),
+  // превью ссылки в мессенджерах и соцсетях: фото — небольшое, поэтому карточка обычная, не широкая
+  ogImage: `${SITE_URL}${PROFILE.photo}`,
+  ogType: 'profile',
+  twitterCard: 'summary',
 })
+
+// Машиночитаемый профиль (schema.org, JSON-LD) на каждой странице: по нему поисковики
+// и ИИ-поиск связывают сайт, имя в двух написаниях, город и профили GitHub/LinkedIn.
+const personId = `${SITE_URL}/#person`
+useHead(() => ({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          '@id': personId,
+          'name': PROFILE.name,
+          'alternateName': PROFILE.alternateName,
+          'jobTitle': t('home.role'),
+          'description': t('home.description', { years: PROFILE.experienceYears }),
+          'url': SITE_URL,
+          'image': `${SITE_URL}${PROFILE.photo}`,
+          'address': {
+            '@type': 'PostalAddress',
+            'addressLocality': t('home.city'),
+            'addressCountry': PROFILE.countryCode,
+          },
+          'knowsAbout': PROFILE.knowsAbout,
+          'sameAs': [PROFILE.github, PROFILE.linkedin],
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE_URL}/#website`,
+          'url': SITE_URL,
+          'name': t('seo.title'),
+          'inLanguage': locale.value,
+          'author': { '@id': personId },
+        },
+      ],
+    }),
+  }],
+}))
 </script>
 
 <style scoped>

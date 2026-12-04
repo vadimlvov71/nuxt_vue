@@ -1,0 +1,18 @@
+# Vadim Podolian (Вадим Подолян) — PHP / Laravel backend developer
+
+> Backend developer with 14 years of commercial experience in PHP: Laravel, Symfony, Yii2, REST APIs, queues (RabbitMQ), MySQL, Redis, Elasticsearch, Docker, AWS. Also Vue and Nuxt on the frontend. Based in Lviv, Ukraine. Open to job offers and ready to relocate abroad.
+
+This is a personal portfolio site in English and Ukrainian (every page exists at /en/... and /uk/...).
+
+## Pages
+
+- [Home](https://nuxt-vue-teal.vercel.app/en): short profile, skills and open-source repositories on GitHub
+- [Job experience](https://nuxt-vue-teal.vercel.app/en/job_experience): work history with dates, newest first
+- [Technologies](https://nuxt-vue-teal.vercel.app/en/technologies): full technology stack by area
+- [AI in development](https://nuxt-vue-teal.vercel.app/en/ai): how I work with an AI assistant (Claude Code) and the design skills used on this site
+- [GEO](https://nuxt-vue-teal.vercel.app/en/geo): what is done on this site for visibility in AI search
+
+## Contacts
+
+- [LinkedIn](https://www.linkedin.com/in/%D0%B2%D0%B0%D0%B4%D0%B8%D0%BC-%D0%BF%D0%BE%D0%B4%D0%BE%D0%BB%D1%8F%D0%BD-a8b56593/)
+- [GitHub](https://github.com/vadimlvov71)

@@ -1,2 +1,19 @@
-User-Agent: *
-Disallow:
+# Поисковики и поисковые роботы ИИ-сервисов (OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
+# Claude-User, PerplexityBot, Perplexity-User) — разрешены: они показывают и цитируют сайт в ответах.
+User-agent: *
+Allow: /
+
+# Роботы, собирающие тексты для обучения моделей, — запрещены.
+# На видимость в ИИ-поиске это не влияет: у сервисов для поиска отдельные роботы (выше).
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Bytespider
+Disallow: /
+
+# Адрес — как SITE_URL в shared/utils/site.ts
+Sitemap: https://nuxt-vue-teal.vercel.app/sitemap.xml
