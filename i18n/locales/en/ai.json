@@ -1,0 +1,65 @@
+{
+  "ai": {
+    "title": "AI in development",
+    "description": "How I work with an AI assistant: I propose, it argues, we agree and fix the rules in skills.",
+    "intro": "How I work with an AI assistant (Claude Code) on this site and in other projects.",
+    "lead": "I bring the idea and make the decision. The assistant looks for weak spots, offers alternatives and backs them with arguments and measurements. What we agree on is written down, so it is not lost and not argued again.",
+    "sections": {
+      "workflow": "How we work",
+      "rules": "Where agreements live",
+      "examples": "Examples from this site",
+      "skills": "Design skills"
+    },
+    "steps": {
+      "propose": {
+        "title": "I propose",
+        "text": "An idea, a task or a ready solution."
+      },
+      "critique": {
+        "title": "The assistant critiques",
+        "text": "Points out risks and conflicts, offers alternatives, checks with code and numbers."
+      },
+      "record": {
+        "title": "We fix it in a skill",
+        "text": "A short rules file the assistant reads before similar tasks."
+      }
+    },
+    "rules_text": "Skills are plain Markdown files next to the code: branch and commit names, documentation rules, limits for my computer.",
+    "labels": {
+      "proposed": "Proposed",
+      "agreed": "Agreed"
+    },
+    "examples": {
+      "theme": {
+        "title": "Light and dark theme",
+        "proposed": "Remove the theme switch once the site has several designs.",
+        "agreed": "Keep it: design is taste, theme is comfort. All six themes add only 1.8 KB to the page."
+      },
+      "name": {
+        "title": "Name of this page",
+        "proposed": "Call it «IA».",
+        "agreed": "In English it is «AI», and IA also means information architecture. The menu shows «AI», the page has a full title."
+      },
+      "skills": {
+        "title": "Design skills",
+        "proposed": "Install eight design skills for all projects.",
+        "agreed": "They contradict each other: checklists run on their own, style skills only when called by name."
+      },
+      "memory": {
+        "title": "Memory limits",
+        "proposed": "Watch the load while working.",
+        "agreed": "A rule and a hook: heavy commands do not start when free memory is low."
+      }
+    },
+    "skill_mode": {
+      "auto": "runs on its own",
+      "by_name": "only when called by name"
+    },
+    "skills": {
+      "unslop": "Removes the typical «AI look» from interfaces: one accent color, neutral grays, thin lines, even spacing, calm motion. The Quiet design of this site is built on its rules.",
+      "frontend_design": "The official Anthropic skill: a distinct visual direction instead of template defaults, with bold choices of type, palette and layout. Suits the Bold design.",
+      "impeccable": "24 commands for one interface: audit, critique, polish, bolder, quieter, animate. Good for checking and fine-tuning a single design.",
+      "hallmark": "Designs pages in one of four genres: editorial, modern-minimal, atmospheric, playful. Its editorial genre is close to the Editorial design."
+    }
+  }
+}

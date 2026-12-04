@@ -49,13 +49,13 @@ export default defineNuxtConfig({
         name: 'English',
         // BCP 47: из него i18n ставит <html lang> и ссылки hreflang
         language: 'en-US',
-        files: ['en/common.json', 'en/home.json', 'en/job_experience.json', 'en/technologies.json'],
+        files: ['en/common.json', 'en/home.json', 'en/job_experience.json', 'en/technologies.json', 'en/ai.json'],
       },
       {
         code: 'uk',
         name: 'Українська',
         language: 'uk-UA',
-        files: ['uk/common.json', 'uk/home.json', 'uk/job_experience.json', 'uk/technologies.json'],
+        files: ['uk/common.json', 'uk/home.json', 'uk/job_experience.json', 'uk/technologies.json', 'uk/ai.json'],
       },
     ],
     defaultLocale: 'en',
