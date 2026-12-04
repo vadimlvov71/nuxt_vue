@@ -5,9 +5,10 @@
   },
   "nav": {
     "home": "Головна",
-    "job_experience": "Досвід роботи",
-    "technologies": "Технології",
+    "job_experience": "Досвід",
+    "technologies": "Стек",
     "ai": "ШІ",
+    "geo": "GEO",
     "language": "Мова",
     "theme_light": "Увімкнути світлу тему",
     "theme_dark": "Увімкнути темну тему",

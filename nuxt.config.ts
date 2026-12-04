@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { SITE_URL } from './shared/utils/site'
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxtjs/i18n', '@nuxt/image', 'vuetify-nuxt-module'],
 
@@ -39,8 +41,9 @@ export default defineNuxtConfig({
   },
 
   i18n: {
-    // для canonical и hreflang; на проде задаётся переменной NUXT_PUBLIC_I18N_BASE_URL
-    baseUrl: 'http://localhost:3000',
+    // для canonical, hreflang и og:url — адрес прода (shared/utils/site.ts), и в разработке тоже:
+    // иначе поисковики получали бы ссылки на localhost. Переопределяется NUXT_PUBLIC_I18N_BASE_URL.
+    baseUrl: SITE_URL,
     // файлы в i18n/locales/<code>/; новый файл перевода — добавить в files у каждого языка
     langDir: 'locales',
     locales: [
@@ -49,13 +52,13 @@ export default defineNuxtConfig({
         name: 'English',
         // BCP 47: из него i18n ставит <html lang> и ссылки hreflang
         language: 'en-US',
-        files: ['en/common.json', 'en/home.json', 'en/job_experience.json', 'en/technologies.json', 'en/ai.json'],
+        files: ['en/common.json', 'en/home.json', 'en/job_experience.json', 'en/technologies.json', 'en/ai.json', 'en/geo.json'],
       },
       {
         code: 'uk',
         name: 'Українська',
         language: 'uk-UA',
-        files: ['uk/common.json', 'uk/home.json', 'uk/job_experience.json', 'uk/technologies.json', 'uk/ai.json'],
+        files: ['uk/common.json', 'uk/home.json', 'uk/job_experience.json', 'uk/technologies.json', 'uk/ai.json', 'uk/geo.json'],
       },
     ],
     defaultLocale: 'en',

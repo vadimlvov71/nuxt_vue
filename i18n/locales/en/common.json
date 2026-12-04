@@ -5,9 +5,10 @@
   },
   "nav": {
     "home": "Home",
-    "job_experience": "Job experience",
-    "technologies": "Technologies",
+    "job_experience": "Experience",
+    "technologies": "Stack",
     "ai": "AI",
+    "geo": "GEO",
     "language": "Language",
     "theme_light": "Switch to light theme",
     "theme_dark": "Switch to dark theme",
