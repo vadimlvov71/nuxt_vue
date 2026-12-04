@@ -11,16 +11,28 @@ useSeoMeta({
 // Имя «файла»-рубрики — как README.md, одно на всех языках
 const FILE_NAME = 'AICOOPERATION.ME'
 
-// Порядок шагов и примеров; тексты — в i18n/locales/<код>/ai.json
-const steps = ['propose', 'critique', 'record'] as const
-const examples = ['theme', 'name', 'skills', 'memory'] as const
+// Все блоки страницы — строки одного вида, как группы на Technologies:
+// слева иконка, название и серая подпись, справа текст и метки. Тексты — в ai.json.
 
-// Где записаны договорённости: пути не переводятся
+// шаги работы: подпись — номер шага
+const steps = [
+  { key: 'propose', icon: 'mdi-lightbulb-outline' },
+  { key: 'critique', icon: 'mdi-scale-balance' },
+  { key: 'record', icon: 'mdi-file-check-outline' },
+] as const
+
+// где записаны договорённости — метки в строке шага «Закрепляем в skill»; пути не переводятся
 const ruleFiles = ['.claude/skills/git-conventions', '.claude/skills/docs-conventions', '~/.claude/CLAUDE.md']
 
-// Дизайн-skills — каждый отдельной строкой, как группы на Technologies.
-// unslop — основа дизайна «Тихий» и срабатывает сам; остальные — только на вызов по имени
-// (так решили, чтобы стили не спорили между собой). Описания — в ai.json, ai.skills.<key>.
+const examples = [
+  { key: 'theme', icon: 'mdi-theme-light-dark' },
+  { key: 'name', icon: 'mdi-format-title' },
+  { key: 'skills', icon: 'mdi-puzzle-outline' },
+  { key: 'memory', icon: 'mdi-memory' },
+] as const
+
+// Дизайн-skills. unslop — основа дизайна «Тихий» и срабатывает сам; остальные — только на вызов
+// по имени (так решили, чтобы стили не спорили между собой). Описания — ai.skills.<key>.
 const skills = [
   { key: 'unslop', name: 'unslop', author: 'Heydamir', icon: 'mdi-broom', command: '/unslop', auto: true, repo: 'github.com/heydamir/unslop' },
   { key: 'frontend_design', name: 'frontend-design', author: 'Anthropic', icon: 'mdi-palette-outline', command: '/frontend-design', auto: false, repo: 'github.com/anthropics/skills' },
@@ -38,133 +50,147 @@ const skills = [
       {{ t('ai.intro') }}
     </p>
 
-    <!-- одна строка в стиле Technologies: слева рубрика — имя файла, справа его содержимое -->
-    <div class="stack">
-      <article
+    <!-- рубрика-файл: вступление -->
+    <ul class="stack">
+      <li class="stack-row">
+        <div>
+          <h2 class="row-title">
+            <v-icon
+              icon="mdi-language-markdown-outline"
+              size="18"
+              class="row-icon"
+              aria-hidden="true"
+            />
+            <span class="row-name mono">{{ FILE_NAME }}</span>
+          </h2>
+          <p class="row-sub mono">
+            README
+          </p>
+        </div>
+        <p class="row-text">
+          {{ t('ai.lead') }}
+        </p>
+      </li>
+    </ul>
+
+    <!-- подзаголовки групп — как в Markdown: серый «##» перед текстом -->
+    <h2 class="md-h">
+      <span
+        class="md-mark mono"
+        aria-hidden="true"
+      >##</span>
+      {{ t('ai.sections.workflow') }}
+    </h2>
+    <ol class="stack">
+      <li
+        v-for="(step, i) in steps"
+        :key="step.key"
         class="stack-row"
-        aria-labelledby="readme-name"
       >
-        <h2
-          id="readme-name"
-          class="group-title"
-        >
+        <div>
+          <h3 class="row-title">
+            <v-icon
+              :icon="step.icon"
+              size="18"
+              class="row-icon"
+              aria-hidden="true"
+            />
+            <span class="row-name">{{ t(`ai.steps.${step.key}.title`) }}</span>
+          </h3>
+          <p class="row-sub mono">
+            {{ String(i + 1).padStart(2, '0') }}
+          </p>
+        </div>
+        <div>
+          <p class="row-text">
+            {{ t(`ai.steps.${step.key}.text`) }}
+          </p>
+          <template v-if="step.key === 'record'">
+            <p class="row-text row-text--muted">
+              {{ t('ai.rules_text') }}
+            </p>
+            <ul class="tags">
+              <li
+                v-for="file in ruleFiles"
+                :key="file"
+                class="tag"
+              >
+                {{ file }}
+              </li>
+            </ul>
+          </template>
+        </div>
+      </li>
+    </ol>
+
+    <h2 class="md-h">
+      <span
+        class="md-mark mono"
+        aria-hidden="true"
+      >##</span>
+      {{ t('ai.sections.examples') }}
+    </h2>
+    <ul class="stack">
+      <li
+        v-for="example in examples"
+        :key="example.key"
+        class="stack-row"
+      >
+        <h3 class="row-title">
           <v-icon
-            icon="mdi-language-markdown-outline"
+            :icon="example.icon"
             size="18"
-            class="group-icon"
+            class="row-icon"
             aria-hidden="true"
           />
-          <span class="group-name mono">{{ FILE_NAME }}</span>
-        </h2>
+          <span class="row-name">{{ t(`ai.examples.${example.key}.title`) }}</span>
+        </h3>
+        <!-- «Пропонував / Домовилися»: подпись моноширинным, решение — полным цветом -->
+        <dl class="example">
+          <dt class="mono">
+            {{ t('ai.labels.proposed') }}
+          </dt>
+          <dd>{{ t(`ai.examples.${example.key}.proposed`) }}</dd>
+          <dt class="mono">
+            {{ t('ai.labels.agreed') }}
+          </dt>
+          <dd class="example-agreed">
+            {{ t(`ai.examples.${example.key}.agreed`) }}
+          </dd>
+        </dl>
+      </li>
+    </ul>
 
-        <div class="readme">
-          <p class="lead">
-            {{ t('ai.lead') }}
-          </p>
-
-          <!-- подзаголовки как в Markdown: серый «##» перед текстом -->
-          <h3 class="md-h">
-            <span
-              class="md-mark mono"
-              aria-hidden="true"
-            >##</span>
-            {{ t('ai.sections.workflow') }}
-          </h3>
-          <ol class="steps">
-            <li
-              v-for="(step, i) in steps"
-              :key="step"
-              class="step"
-            >
-              <span
-                class="step-num mono"
-                aria-hidden="true"
-              >{{ String(i + 1).padStart(2, '0') }}</span>
-              <span>
-                <span class="step-title">{{ t(`ai.steps.${step}.title`) }}</span>
-                <span class="step-text">{{ t(`ai.steps.${step}.text`) }}</span>
-              </span>
-            </li>
-          </ol>
-
-          <h3 class="md-h">
-            <span
-              class="md-mark mono"
-              aria-hidden="true"
-            >##</span>
-            {{ t('ai.sections.rules') }}
-          </h3>
-          <p class="text">
-            {{ t('ai.rules_text') }}
-          </p>
-          <ul class="tags">
-            <li
-              v-for="file in ruleFiles"
-              :key="file"
-              class="tag"
-            >
-              {{ file }}
-            </li>
-          </ul>
-
-          <h3 class="md-h">
-            <span
-              class="md-mark mono"
-              aria-hidden="true"
-            >##</span>
-            {{ t('ai.sections.examples') }}
-          </h3>
-          <ul class="examples">
-            <li
-              v-for="example in examples"
-              :key="example"
-              class="example"
-            >
-              <p class="example-title">
-                {{ t(`ai.examples.${example}.title`) }}
-              </p>
-              <dl class="example-body">
-                <dt class="mono">
-                  {{ t('ai.labels.proposed') }}
-                </dt>
-                <dd>{{ t(`ai.examples.${example}.proposed`) }}</dd>
-                <dt class="mono">
-                  {{ t('ai.labels.agreed') }}
-                </dt>
-                <dd>{{ t(`ai.examples.${example}.agreed`) }}</dd>
-              </dl>
-            </li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- дизайн-skills: слева название и автор, справа — что делает, как вызвать, где взять -->
-      <article
+    <h2 class="md-h">
+      <span
+        class="md-mark mono"
+        aria-hidden="true"
+      >##</span>
+      {{ t('ai.sections.skills') }}
+    </h2>
+    <ul class="stack">
+      <li
         v-for="skill in skills"
         :key="skill.key"
         class="stack-row"
-        :aria-labelledby="`skill-${skill.key}`"
       >
         <div>
-          <h2
-            :id="`skill-${skill.key}`"
-            class="group-title group-title--static"
-          >
+          <h3 class="row-title">
             <v-icon
               :icon="skill.icon"
               size="18"
-              class="group-icon"
+              class="row-icon"
               aria-hidden="true"
             />
-            <span class="group-name">{{ skill.name }}</span>
-          </h2>
-          <p class="author mono">
+            <span class="row-name">{{ skill.name }}</span>
+          </h3>
+          <p class="row-sub mono">
             {{ skill.author }}
           </p>
         </div>
 
-        <div class="readme">
-          <p class="skill-text">
+        <div>
+          <p class="row-text">
             {{ t(`ai.skills.${skill.key}`) }}
           </p>
           <ul class="tags">
@@ -194,14 +220,17 @@ const skills = [
             </li>
           </ul>
         </div>
-      </article>
-    </div>
+      </li>
+    </ul>
   </section>
 </template>
 
 <style scoped>
-/* каркас — как на странице Technologies */
+/* каркас — как на странице Technologies: строки с тонкой линией, слева 240px под название */
 .stack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
 }
 
@@ -214,10 +243,8 @@ const skills = [
   border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
 }
 
-/* рубрика-файл: прилипает при прокрутке, чтобы было видно, чьё это содержимое */
-.group-title {
-  position: sticky;
-  top: 24px;
+/* название строки — синим, как группы на Technologies; иконка и подпись — серые */
+.row-title {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -228,36 +255,45 @@ const skills = [
   font-weight: 500;
 }
 
-.group-name {
+.row-name {
   color: rgb(var(--v-theme-primary));
   overflow-wrap: anywhere;
 }
 
-.group-icon {
+.row-icon,
+.row-sub {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 
-/* содержимое файла: строки не шире ~70 знаков, чтобы читалось как текст, а не как таблица */
-.readme {
+/* подпись под названием (автор, номер шага) — с отступом под текст, а не под иконку */
+.row-sub {
+  margin: 4px 0 0 28px;
+  font-size: 12px;
+}
+
+.row-text {
   max-width: 640px;
+  margin: 4px 0 0;
   font-size: 15px;
   line-height: 24px;
 }
 
-.lead {
-  margin: 4px 0 0;
-}
-
-.text {
-  margin: 0 0 12px;
+.row-text--muted {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 
+/* после текста — метки */
+.row-text + .tags,
+.row-text + .row-text {
+  margin-top: 12px;
+}
+
+/* подзаголовок группы строк */
 .md-h {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin: 32px 0 12px;
+  margin: 40px 0 12px;
   font-size: 15px;
   line-height: 24px;
   font-weight: 500;
@@ -269,96 +305,13 @@ const skills = [
   color: rgba(var(--v-theme-on-surface), 0.4);
 }
 
-.steps,
-.tags,
-.examples {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.step {
-  display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 8px;
-  padding: 8px 0;
-}
-
-.step + .step {
-  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-}
-
-.step-num {
-  font-size: 13px;
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-}
-
-.step-title {
-  font-weight: 500;
-}
-
-.step-text {
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-}
-
-.step-title::after {
-  content: ' — ';
-  font-weight: 400;
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.example + .example {
-  margin-top: 20px;
-}
-
-.example-title {
-  margin: 0 0 6px;
-  font-weight: 500;
-}
-
-/* «Пропонував / Домовилися» — подписи слева, текст справа */
-.example-body {
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 4px 12px;
   margin: 0;
-}
-
-.example-body dt {
-  font-size: 12px;
-  line-height: 24px;
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-}
-
-.example-body dd {
-  margin: 0;
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-}
-
-/* решение — главное в примере: полным цветом */
-.example-body dd:last-child {
-  color: rgb(var(--v-theme-on-surface));
-}
-
-/* строки skills короткие — заголовок не прилипает */
-.group-title--static {
-  position: static;
-}
-
-.author {
-  margin: 4px 0 0 28px;
-  font-size: 12px;
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-}
-
-.skill-text {
-  margin: 4px 0 12px;
+  padding: 0;
+  list-style: none;
 }
 
 /* «спрацьовує сам» — у единственного такого skill (unslop) метка полным цветом */
@@ -381,13 +334,39 @@ const skills = [
   outline-offset: 2px;
 }
 
+/* пример: подписи слева, текст справа */
+.example {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 4px 12px;
+  max-width: 640px;
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.example dt {
+  font-size: 12px;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.example dd {
+  margin: 0;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+/* решение — главное в примере */
+.example .example-agreed {
+  color: rgb(var(--v-theme-on-surface));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .repo-link {
     transition: none;
   }
 }
 
-/* на телефоне: рубрика над содержимым, без прилипания; подписи примеров над текстом */
+/* на телефоне: название над содержимым; подписи примеров над текстом */
 @media (max-width: 600px) {
   .stack-row {
     grid-template-columns: 1fr;
@@ -395,16 +374,12 @@ const skills = [
     padding: 16px 4px;
   }
 
-  .group-title {
-    position: static;
-  }
-
-  .example-body {
+  .example {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
-  .example-body dd + dt {
+  .example dd + dt {
     margin-top: 6px;
   }
 }
