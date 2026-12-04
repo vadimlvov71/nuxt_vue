@@ -10,6 +10,7 @@ const links = [
   { to: '/', label: 'nav.home', icon: 'mdi-home-outline' },
   { to: '/job_experience', label: 'nav.job_experience', icon: 'mdi-briefcase-outline' },
   { to: '/technologies', label: 'nav.technologies', icon: 'mdi-code-tags' },
+  { to: '/ai', label: 'nav.ai', icon: 'mdi-robot-outline' },
 ]
 </script>
 
@@ -90,6 +91,12 @@ const links = [
 @media (max-width: 600px) {
   .nav-link :deep(.v-btn__prepend) {
     display: none;
+  }
+
+  /* четыре пункта меню (с «ШІ») должны встать в одну строку и на узком телефоне */
+  .nav-link {
+    min-width: 0;
+    padding: 0 10px;
   }
 }
 
