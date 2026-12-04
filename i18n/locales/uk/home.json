@@ -2,7 +2,7 @@
   "home": {
     "name": "Вадим Подолян",
     "role": "Backend-розробник на PHP і Laravel",
-    "description": "Досвід роботи, технології, з якими працюю, і відкриті проєкти на GitHub.",
+    "description": "{years} років комерційного досвіду в backend-розробці: PHP, Laravel і Symfony, REST API, черги та бази даних.",
     "photo_alt": "Фото Вадима Подоляна",
     "skills": {
       "php": "PHP 4.4–8.3",
@@ -12,6 +12,11 @@
     "repositories": "Git-репозиторії",
     "show_more": "Показати ще {n}",
     "show_less": "Згорнути",
-    "lazy_load": "lazy load"
+    "lazy_load": "lazy load",
+    "city": "Львів",
+    "location": "Львів, Україна",
+    "open": "Відкритий до пропозицій",
+    "relocation": "готовий до релокації за кордон",
+    "contacts": "Контакти"
   }
 }

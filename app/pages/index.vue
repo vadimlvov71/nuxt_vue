@@ -40,6 +40,26 @@ const toggleMore = (name: string) => {
 }
 
 const skills = ['php', 'mysql', 'js'] as const
+
+// контакты — из shared/utils/site.ts (там же они для JSON-LD sameAs)
+const contacts = [
+  { label: 'LinkedIn', icon: 'mdi-linkedin', href: PROFILE.linkedin },
+  { label: 'GitHub', icon: 'mdi-github', href: PROFILE.github },
+]
+
+// главная — страница профиля: schema.org ProfilePage указывает на Person из layouts/default.vue
+const localePath = useLocalePath()
+useHead(() => ({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      'url': `${SITE_URL}${localePath('/')}`,
+      'mainEntity': { '@id': `${SITE_URL}/#person` },
+    }),
+  }],
+}))
 </script>
 
 <!-- один корневой элемент: Nuxt требует его у страниц для переходов -->
@@ -74,7 +94,7 @@ const skills = ['php', 'mysql', 'js'] as const
           {{ t('home.role') }}
         </p>
         <p class="text-body-1 text-medium-emphasis mb-4">
-          {{ t('home.description') }}
+          {{ t('home.description', { years: PROFILE.experienceYears }) }}
         </p>
         <ul class="tags">
           <li
@@ -86,6 +106,50 @@ const skills = ['php', 'mysql', 'js'] as const
           </li>
         </ul>
       </div>
+    </section>
+
+    <!-- Полоса фактов и контактов между блоком с фото и репозиториями: статус, город, ссылки.
+         Короткие утвердительные факты — то, что поисковики и ИИ-ответы цитируют о человеке. -->
+    <section
+      class="contact-bar"
+      :aria-label="t('home.contacts')"
+    >
+      <p class="fact fact-open">
+        <span
+          class="status-dot"
+          aria-hidden="true"
+        />
+        {{ t('home.open') }}
+      </p>
+      <p class="fact">
+        <v-icon
+          icon="mdi-map-marker-outline"
+          size="18"
+          class="fact-icon"
+          aria-hidden="true"
+        />
+        {{ t('home.location') }} · {{ t('home.relocation') }}
+      </p>
+      <ul class="contacts">
+        <li
+          v-for="contact in contacts"
+          :key="contact.label"
+        >
+          <a
+            :href="contact.href"
+            target="_blank"
+            rel="noopener noreferrer me"
+            class="contact"
+          >
+            <v-icon
+              :icon="contact.icon"
+              size="18"
+              aria-hidden="true"
+            />
+            {{ contact.label }}
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section class="mt-12">
@@ -274,6 +338,10 @@ const skills = ['php', 'mysql', 'js'] as const
 
 /* кто отключил анимации в системе — видит всё сразу, без движения и мигания */
 @media (prefers-reduced-motion: reduce) {
+  .contact {
+    transition: none;
+  }
+
   .enter-fade,
   .enter-from-top,
   .enter-from-right,
@@ -281,6 +349,77 @@ const skills = ['php', 'mysql', 'js'] as const
   .photo-placeholder {
     animation: none;
   }
+}
+
+/* --- полоса фактов и контактов --- */
+.contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 32px;
+  padding: 12px;
+  border-top: 1px solid var(--d-hairline);
+  border-bottom: 1px solid var(--d-hairline);
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.fact-open {
+  color: rgb(var(--v-theme-on-surface));
+}
+
+/* статус «открыт к предложениям»: неподвижная точка цвета успеха, без пульсации */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--v-theme-success));
+  box-shadow: 0 0 0 3px rgba(var(--v-theme-success), 0.18);
+}
+
+.fact-icon {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.contacts {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--d-hairline);
+  border-radius: var(--d-radius-m);
+  color: rgb(var(--v-theme-on-surface));
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact:hover {
+  border-color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary));
+}
+
+.contact:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
 }
 
 .tags {
@@ -358,6 +497,18 @@ const skills = ['php', 'mysql', 'js'] as const
 
   .photo-frame {
     width: 160px;
+  }
+
+  /* на телефоне факты и кнопки — столбиком, кнопки слева */
+  .contact-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 4px;
+  }
+
+  .contacts {
+    margin-left: 0;
   }
 }
 </style>

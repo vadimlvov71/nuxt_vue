@@ -2,7 +2,7 @@
   "home": {
     "name": "Vadim Podolian",
     "role": "PHP and Laravel backend developer",
-    "description": "Work experience, the technologies I use and open source projects on GitHub.",
+    "description": "{years} years of commercial experience in backend development: PHP, Laravel and Symfony, REST APIs, queues and databases.",
     "photo_alt": "Photo of Vadim Podolian",
     "skills": {
       "php": "PHP 4.4–8.3",
@@ -12,6 +12,11 @@
     "repositories": "Git repositories",
     "show_more": "Show {n} more",
     "show_less": "Show less",
-    "lazy_load": "lazy load"
+    "lazy_load": "lazy load",
+    "city": "Lviv",
+    "location": "Lviv, Ukraine",
+    "open": "Open to offers",
+    "relocation": "ready to relocate abroad",
+    "contacts": "Contacts"
   }
 }
